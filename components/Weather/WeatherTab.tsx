@@ -1,23 +1,11 @@
+import React, { useState, useEffect } from "react";
 import { Text, View } from "../Themed";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ScrollView } from "react-native";
-import React, { useState, useEffect } from "react";
-import {
-  Image,
-  StyleSheet,
-  TouchableOpacity,
-  Appearance,
-  useColorScheme,
-} from "react-native";
+import { ScrollView, StyleSheet, TouchableOpacity, useColorScheme, ActivityIndicator } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useWeatherData } from "../../components/UserContext";
 import { useHomeData } from "../../components/UserContext";
-import {
-  getUVCategory,
-  getWindDirection,
-  renderDailyForecast,
-  renderHourlyForecast,
-} from "../functions/miscWeatherFunctions";
+import { getUVCategory, getWindDirection, renderDailyForecast, renderHourlyForecast } from "../functions/miscWeatherFunctions";
 
 const shadowColor = "hsla(0, 0%, 62%, 1)";
 
@@ -25,17 +13,25 @@ export default function WeatherTab() {
   const { crops } = useHomeData();
   const { weatherData } = useWeatherData();
   const [period, setPeriod] = useState<string>("Hourly");
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const colorScheme = useColorScheme();
-  const themeTextStyle =
-    colorScheme === "light" ? styles.lightThemeText : styles.darkThemeText;
-  const inverseThemeText =
-    colorScheme === "light" ? styles.blackText : styles.lightThemeText;
-  const themeContainerStyle =
-    colorScheme === "light"
-      ? styles.lightContainerStyle
-      : styles.darkContainerStyle;
+  const themeTextStyle = colorScheme === "light" ? styles.lightThemeText : styles.darkThemeText;
+  const inverseThemeText = colorScheme === "light" ? styles.blackText : styles.lightThemeText;
+  const themeContainerStyle = colorScheme === "light" ? styles.lightContainerStyle : styles.darkContainerStyle;
 
-  console.log(weatherData);
+  useEffect(() => {
+    if (weatherData) {
+      setIsLoading(false);
+    }
+  }, [weatherData]);
+
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#67CC77" />
+      </SafeAreaView>
+    );
+  }
 
   const uvi = weatherData.data.current.uvi.toFixed(1);
   const uvCat = getUVCategory(weatherData.data.current.uvi);
@@ -81,7 +77,8 @@ export default function WeatherTab() {
         <ScrollView horizontal={true}>
           {period === "Hourly"
             ? renderHourlyForecast(hourly_weather)
-            : renderDailyForecast(daily_weather)}
+            : renderDailyForecast(daily_weather)
+            }
         </ScrollView>
 
         <View style={styles.gridContainer}>
@@ -102,8 +99,8 @@ export default function WeatherTab() {
               <Text style={[styles.title, themeTextStyle]}>UV Index</Text>
             </View>
             <View style={[styles.body, styles.greenBG]}>
-              <Text style={styles.mainText}>3.8</Text>
-              <Text style={styles.subheading}>Moderate</Text>
+              <Text style={styles.mainText}>{uvi}</Text>
+              <Text style={styles.subheading}>{uvCat}</Text>
             </View>
           </View>
           <View
@@ -123,8 +120,8 @@ export default function WeatherTab() {
               <Text style={[styles.title, themeTextStyle]}>Humidity</Text>
             </View>
             <View style={[styles.body, styles.greenBG]}>
-              <Text style={styles.mainText}>50%</Text>
-              <Text style={styles.subheading}>Dew Point: 17</Text>
+              <Text style={styles.mainText}>{humidity}%</Text>
+              <Text style={styles.subheading}>Dew Point: {dew_point.toFixed(1)}°C</Text>
             </View>
           </View>
         </View>
@@ -147,10 +144,10 @@ export default function WeatherTab() {
             </View>
             <View style={styles.body}>
               <View style={[styles.highlight, styles.greenBG]}>
-                <Text style={[styles.mainText, themeTextStyle]}>12</Text>
+                <Text style={[styles.mainText, themeTextStyle]}>{wind_speed}</Text>
                 <Text style={[styles.units, themeTextStyle]}>km/h</Text>
                 <Text style={[styles.windDir, styles.greenBG, themeTextStyle]}>
-                  SSW
+                  {wind_dir}
                 </Text>
               </View>
             </View>
@@ -187,6 +184,11 @@ export default function WeatherTab() {
 }
 
 const styles = StyleSheet.create({
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   heading: {
     marginBottom: 15,
     fontSize: 25,
@@ -223,7 +225,6 @@ const styles = StyleSheet.create({
     maxWidth: "45%",
     minWidth: "40%",
     backgroundColor: "#B1C2B9",
-    textColor: "#F7F7F7",
     borderRadius: 20,
     overflow: "hidden",
   },

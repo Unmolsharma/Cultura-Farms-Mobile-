@@ -15,7 +15,7 @@ import { ScrollView } from "react-native";
 
 export default function Crops() {
   const { crops } = useHomeData();
-  const colorScheme = useColorScheme();
+   const colorScheme = useColorScheme();
   const themeTextStyle =
     colorScheme === "light" ? styles.lightThemeText : styles.darkThemeText;
   const containerThemeStyle =

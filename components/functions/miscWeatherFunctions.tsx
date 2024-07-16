@@ -162,7 +162,9 @@ const convertIconName = (input: string): string => {
 const renderDailyForecast = (hourlyWeather: DailyWeather[]) => {
   return hourlyWeather.map((weatherData) => {
       const time = Number(get24HourFormat(weatherData.dt));
-      const temp = weatherData.temp.day;
+      let temp = weatherData.temp.day;
+      temp = Math.round(temp) - 273;
+
       const icon = convertIconName(weatherData.weather[0].icon);
 
       return (
@@ -179,7 +181,9 @@ const renderDailyForecast = (hourlyWeather: DailyWeather[]) => {
 const renderHourlyForecast = (hourlyWeather: HourlyForecast[]) => {
   return hourlyWeather.map((weatherData) => {
       const time = Number(get24HourFormat(weatherData.dt));
-      const temp = weatherData.temp;
+      let temp = weatherData.temp;
+      temp = Math.round(temp) - 273;
+      
       const icon = convertIconName(weatherData.weather[0].icon);
 
       return (

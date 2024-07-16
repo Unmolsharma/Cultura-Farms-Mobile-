@@ -33,7 +33,7 @@ export default function Market() {
 
   return (
     <SafeAreaView>
-      <StyledBackButton onPress={() => router.back()} style={backThemeStyle} />
+      <StyledBackButton onPress={() => router.push("/Crops")} style={backThemeStyle} />
       <ScrollView>
         <View style={[styles.container, containerThemeStyle]}>
           <Text style={[styles.heading, themeTextStyle]}>{data?.cropType}</Text>

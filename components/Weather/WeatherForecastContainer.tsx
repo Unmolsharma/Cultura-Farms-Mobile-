@@ -21,7 +21,7 @@ export default function WeatherForecastContainer(
   return (
     <View style={styles.weatherContainer}>
       <Text style={styles.timeText}>{props.time}</Text>
-      <WeatherIcon iconName={props.icon} width={50} height={50} />
+      {/* <WeatherIcon iconName={props.icon} width={50} height={50} /> */}
       <Text style={styles.timeText}>{props.temp}°C</Text>
     </View>
   );
