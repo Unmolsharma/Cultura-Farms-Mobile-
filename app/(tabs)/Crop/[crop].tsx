@@ -1,3 +1,4 @@
+import React from "react";
 import {
   BackHandler,
   Button,
@@ -19,7 +20,6 @@ import StyledBackButton from "../../../components/Styled/StyledBackButton";
 
 export default function Market() {
   const local = useLocalSearchParams();
-
   const data = useCropData(local?.crop as string);
   const router = useRouter();
   const { authState } = useAuth();
@@ -40,22 +40,30 @@ export default function Market() {
           <Text style={[styles.address, themeTextStyle]}>
             {data?.address} | {formatDateString(data?.plantedDate)}
           </Text>
-          <Text style={[styles.highlight]}>
-            {data?.growthStagesData[0].stage}
-          </Text>
-          <Text
-            style={[
-              styles.growthInfo,
-              themeTextStyle,
-              styles.marginTop,
-              styles.marginBottom,
-            ]}
-          >
-            Recommendation:{" "}
-          </Text>
-          <Text style={styles.highlight}>
-            {data?.growthStagesData[0].recommendation}
-          </Text>
+          {data?.growthStagesData && data.growthStagesData.length > 0 ? (
+            <>
+              <Text style={[styles.highlight]}>
+                {data.growthStagesData[0].stage}
+              </Text>
+              <Text
+                style={[
+                  styles.growthInfo,
+                  themeTextStyle,
+                  styles.marginTop,
+                  styles.marginBottom,
+                ]}
+              >
+                Recommendation:{" "}
+              </Text>
+              <Text style={styles.highlight}>
+                {data.growthStagesData[0].recommendation}
+              </Text>
+            </>
+          ) : (
+            <Text style={styles.noGrowthStageText}>
+              No growth stage reached yet
+            </Text>
+          )}
           <View style={styles.stageWrapper}>
             <Text style={[styles.growthInfo, themeTextStyle]}>
               Relative Mat • {data?.relativeMaturity} |{" "}
@@ -194,5 +202,10 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.5,
     shadowRadius: 5,
     elevation: 2,
+  },
+  noGrowthStageText: {
+    color: "gray",
+    fontStyle: "italic",
+    marginTop: 10,
   },
 });
