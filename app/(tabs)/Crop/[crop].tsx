@@ -1,0 +1,198 @@
+import {
+  BackHandler,
+  Button,
+  StyleSheet,
+  TouchableOpacity,
+  Appearance,
+  useColorScheme,
+} from "react-native";
+import { useRouter } from "expo-router";
+import { Text, View } from "../../../components/Themed";
+import { useLocalSearchParams, useNavigation } from "expo-router";
+import { deleteCrop, useCropData } from "../../../components/UserContext";
+import StyledButton from "../../../components/Styled/StyledButton";
+import { useAuth } from "../../../components/AuthContext";
+import { formatDateString } from "../../../components/functions/miscWeatherFunctions";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView } from "react-native";
+import StyledBackButton from "../../../components/Styled/StyledBackButton";
+
+export default function Market() {
+  const local = useLocalSearchParams();
+
+  const data = useCropData(local?.crop as string);
+  const router = useRouter();
+  const { authState } = useAuth();
+  const colorScheme = useColorScheme();
+  const themeTextStyle =
+    colorScheme === "light" ? styles.lightThemeText : styles.darkThemeText;
+  const backThemeStyle =
+    colorScheme === "light" ? styles.lightBack : styles.darkBack;
+  const containerThemeStyle =
+    colorScheme === "light" ? styles.lightContainer : styles.darkContainer;
+
+  return (
+    <SafeAreaView>
+      <StyledBackButton onPress={() => router.back()} style={backThemeStyle} />
+      <ScrollView>
+        <View style={[styles.container, containerThemeStyle]}>
+          <Text style={[styles.heading, themeTextStyle]}>{data?.cropType}</Text>
+          <Text style={[styles.address, themeTextStyle]}>
+            {data?.address} | {formatDateString(data?.plantedDate)}
+          </Text>
+          <Text style={[styles.highlight]}>
+            {data?.growthStagesData[0].stage}
+          </Text>
+          <Text
+            style={[
+              styles.growthInfo,
+              themeTextStyle,
+              styles.marginTop,
+              styles.marginBottom,
+            ]}
+          >
+            Recommendation:{" "}
+          </Text>
+          <Text style={styles.highlight}>
+            {data?.growthStagesData[0].recommendation}
+          </Text>
+          <View style={styles.stageWrapper}>
+            <Text style={[styles.growthInfo, themeTextStyle]}>
+              Relative Mat • {data?.relativeMaturity} |{" "}
+            </Text>
+            <Text style={[styles.growthInfo, themeTextStyle]}>
+              Days to Mat • {data?.daysToMaturity}
+            </Text>
+          </View>
+          <Text style={[styles.growthInfo, themeTextStyle]}>
+            Growing Degree Days • {data?.growingDegreeDays}
+          </Text>
+          <StyledButton
+            style={styles.delete}
+            title="Delete Crop"
+            onPress={() =>
+              deleteCrop(local?.crop as string, authState?.token || "")
+            }
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "flex-start",
+    alignSelf: "center",
+    borderRadius: 20,
+    maxHeight: "80%",
+    maxWidth: "90%",
+    minWidth: "70%",
+    marginTop: 90,
+    padding: 20,
+    display: "flex",
+    marginBottom: 15,
+    marginHorizontal: 15,
+    color: "#F7F7F7",
+    backgroundColor: "#84a98c",
+    overflow: "scroll",
+  },
+  address: {
+    paddingTop: 0,
+  },
+  marginBottom: {
+    marginBottom: -8,
+  },
+  growthInfo: {
+    marginTop: 5,
+    fontSize: 16,
+  },
+  delete: {
+    marginTop: 20,
+    backgroundColor: "#67CC77",
+  },
+  heading: {
+    marginBottom: 3,
+    fontSize: 25,
+    fontWeight: "bold",
+    color: "#F7F7F7",
+    textTransform: "capitalize",
+  },
+  marginTop: {
+    marginTop: 10,
+  },
+  highlight: {
+    color: "#67CC77",
+    fontSize: 20,
+    marginTop: 10,
+  },
+  subheading: {
+    fontSize: 20,
+    color: "#F7F7F7",
+    marginBottom: 0,
+    marginTop: 15,
+    fontWeight: "500",
+  },
+  separator: {
+    marginVertical: 30,
+    height: 1,
+    width: "80%",
+  },
+  stageWrapper: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 15,
+  },
+  lightThemeText: {
+    color: "black",
+  },
+  darkThemeText: {
+    color: "white",
+  },
+  lightBack: {
+    width: 90,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 2.5,
+    backgroundColor: "black",
+  },
+  darkBack: {
+    width: 90,
+    shadowColor: '#C1C1C1"',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 2.5,
+  },
+  lightContainer: {
+    backgroundColor: "white",
+    shadowColor: "#C1C1C1",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.5,
+    shadowRadius: 5,
+    elevation: 2,
+  },
+  darkContainer: {
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.5,
+    shadowRadius: 5,
+    elevation: 2,
+  },
+});

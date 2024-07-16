@@ -1,0 +1,316 @@
+import { Text, View } from "../Themed";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView } from "react-native";
+import React, { useState, useEffect } from "react";
+import {
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  Appearance,
+  useColorScheme,
+} from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useWeatherData } from "../../components/UserContext";
+import { useHomeData } from "../../components/UserContext";
+import {
+  getUVCategory,
+  getWindDirection,
+  renderDailyForecast,
+  renderHourlyForecast,
+} from "../functions/miscWeatherFunctions";
+
+const shadowColor = "hsla(0, 0%, 62%, 1)";
+
+export default function WeatherTab() {
+  const { crops } = useHomeData();
+  const { weatherData } = useWeatherData();
+  const [period, setPeriod] = useState<string>("Hourly");
+  const colorScheme = useColorScheme();
+  const themeTextStyle =
+    colorScheme === "light" ? styles.lightThemeText : styles.darkThemeText;
+  const inverseThemeText =
+    colorScheme === "light" ? styles.blackText : styles.lightThemeText;
+  const themeContainerStyle =
+    colorScheme === "light"
+      ? styles.lightContainerStyle
+      : styles.darkContainerStyle;
+
+  console.log(weatherData);
+
+  const uvi = weatherData.data.current.uvi.toFixed(1);
+  const uvCat = getUVCategory(weatherData.data.current.uvi);
+  const humidity = weatherData.data.current.humidity;
+  const dew_point = weatherData.data.current.dew_point - 273;
+  const wind_speed = weatherData.data.current.wind_speed;
+  const wind_dir = getWindDirection(weatherData.data.current.wind_deg);
+
+  const hourly_weather = weatherData.data.hourly;
+  const daily_weather = weatherData.data.daily;
+
+  return (
+    <SafeAreaView>
+      <ScrollView>
+        <View style={styles.periodContainer}>
+          <TouchableOpacity onPress={() => setPeriod("Hourly")}>
+            <Text
+              style={[
+                styles.periodText,
+                {
+                  color: period === "Hourly" ? "green" : inverseThemeText.color,
+                },
+              ]}
+            >
+              Hourly
+            </Text>
+          </TouchableOpacity>
+          <Text style={styles.periodText}>|</Text>
+          <TouchableOpacity onPress={() => setPeriod("Weekly")}>
+            <Text
+              style={[
+                styles.periodText,
+                {
+                  color: period === "Weekly" ? "green" : inverseThemeText.color,
+                },
+              ]}
+            >
+              Daily
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        <ScrollView horizontal={true}>
+          {period === "Hourly"
+            ? renderHourlyForecast(hourly_weather)
+            : renderDailyForecast(daily_weather)}
+        </ScrollView>
+
+        <View style={styles.gridContainer}>
+          <View
+            style={[
+              styles.gridBox,
+              styles.greenBG,
+              styles.shadowElevationMedium,
+            ]}
+          >
+            <View style={[styles.boxHeader, styles.greenBG]}>
+              <Ionicons
+                name="sunny-outline"
+                color={"#F7F7F7"}
+                size={25}
+                style={styles.margins}
+              />
+              <Text style={[styles.title, themeTextStyle]}>UV Index</Text>
+            </View>
+            <View style={[styles.body, styles.greenBG]}>
+              <Text style={styles.mainText}>3.8</Text>
+              <Text style={styles.subheading}>Moderate</Text>
+            </View>
+          </View>
+          <View
+            style={[
+              styles.gridBox,
+              styles.greenBG,
+              styles.shadowElevationMedium,
+            ]}
+          >
+            <View style={[styles.boxHeader, styles.greenBG]}>
+              <Ionicons
+                name="water-outline"
+                color={"#F7F7F7"}
+                size={25}
+                style={styles.margins}
+              />
+              <Text style={[styles.title, themeTextStyle]}>Humidity</Text>
+            </View>
+            <View style={[styles.body, styles.greenBG]}>
+              <Text style={styles.mainText}>50%</Text>
+              <Text style={styles.subheading}>Dew Point: 17</Text>
+            </View>
+          </View>
+        </View>
+        <View style={styles.gridContainer}>
+          <View
+            style={[
+              styles.gridBox,
+              styles.greenBG,
+              styles.shadowElevationMedium,
+            ]}
+          >
+            <View style={[styles.boxHeader, styles.greenBG]}>
+              <Ionicons
+                name="arrow-forward-outline"
+                color={"white"}
+                size={25}
+                style={styles.margins}
+              />
+              <Text style={[styles.title, themeTextStyle]}>Wind</Text>
+            </View>
+            <View style={styles.body}>
+              <View style={[styles.highlight, styles.greenBG]}>
+                <Text style={[styles.mainText, themeTextStyle]}>12</Text>
+                <Text style={[styles.units, themeTextStyle]}>km/h</Text>
+                <Text style={[styles.windDir, styles.greenBG, themeTextStyle]}>
+                  SSW
+                </Text>
+              </View>
+            </View>
+          </View>
+          <View style={[styles.gridBox, styles.shadowElevationMedium]}>
+            <View style={[styles.boxHeader, styles.greenBG]}>
+              <Ionicons
+                name="rainy-outline"
+                color={"#F7F7F7"}
+                size={25}
+                style={styles.margins}
+              />
+              <Text style={[styles.title, themeTextStyle]}>Rainfall</Text>
+            </View>
+            <View style={[styles.body, styles.greenBG]}>
+              <View style={styles.greenBG}>
+                <View style={[styles.highlightHorizontal, styles.greenBG]}>
+                  <Text style={[styles.mainText, themeTextStyle]}>X</Text>
+                  <Text
+                    style={[styles.units, styles.leftMargin, themeTextStyle]}
+                  >
+                    mm
+                  </Text>
+                </View>
+                <Text style={styles.subMainText}>Last Hour</Text>
+                <Text style={styles.subheading}>Next 24: X mm</Text>
+              </View>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  heading: {
+    marginBottom: 15,
+    fontSize: 25,
+    fontWeight: "bold",
+    color: "#F7F7F7",
+  },
+  periodContainer: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-evenly",
+    minWidth: "80%",
+    borderRadius: 10,
+    alignSelf: "center",
+    paddingVertical: 5,
+    marginBottom: 5,
+    backgroundColor: "white",
+  },
+  periodText: {
+    fontSize: 18,
+  },
+  shadowElevationMedium: {
+    shadowColor: shadowColor,
+    shadowOffset: { width: 0.9, height: 1.2 },
+    shadowOpacity: 0.29,
+    shadowRadius: 6.9,
+    elevation: 5, // For Android
+  },
+  gridBox: {
+    display: "flex",
+    marginTop: 10,
+    marginBottom: 15,
+    marginHorizontal: 15,
+    color: "#F7F7F7",
+    maxWidth: "45%",
+    minWidth: "40%",
+    backgroundColor: "#B1C2B9",
+    textColor: "#F7F7F7",
+    borderRadius: 20,
+    overflow: "hidden",
+  },
+  greenBG: {
+    backgroundColor: "#67CC77",
+  },
+  windDir: {
+    textAlign: "center",
+    fontSize: 20,
+    letterSpacing: 1.2,
+    marginTop: -1,
+  },
+  boxHeader: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  margins: {
+    marginVertical: 15,
+    marginLeft: 10,
+    marginRight: 7,
+  },
+  highlight: {
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+  },
+  highlightHorizontal: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "baseline",
+    justifyContent: "center",
+  },
+  gridContainer: {
+    marginTop: 10,
+    backgroundColor: "transparent",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-evenly",
+  },
+  image: {
+    width: 25,
+    height: 25,
+    marginRight: 10,
+  },
+  title: {
+    fontSize: 24,
+  },
+  units: {
+    marginTop: -5,
+    fontSize: 16,
+  },
+  leftMargin: {
+    marginLeft: 10,
+  },
+  body: {
+    display: "flex",
+    flexDirection: "column",
+    alignContent: "flex-start",
+  },
+  mainText: {
+    fontSize: 48,
+    color: "#F7F7F7",
+    fontWeight: "300",
+    textAlign: "center",
+  },
+  subMainText: {
+    fontSize: 20,
+    color: "#F7F7F7",
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  subheading: {
+    fontSize: 16,
+    color: "#F7F7F7",
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  lightThemeText: {
+    color: "white",
+  },
+  darkThemeText: {
+    color: "white",
+  },
+  blackText: {
+    color: "black",
+  },
+  lightContainerStyle: {},
+  darkContainerStyle: {},
+});

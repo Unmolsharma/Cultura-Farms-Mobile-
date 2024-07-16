@@ -1,0 +1,256 @@
+// import { createContext, useContext, useEffect, useState } from "react";
+// import axios from "axios";
+// import * as SecureStore from "expo-secure-store";
+// import verfiyToken from "./functions/verifyToken";
+
+import axios from "axios";
+import { Alert } from "react-native";
+import { API_URL, useAuth } from "./AuthContext";
+import { useEffect, useState } from "react";
+import { router } from "expo-router";
+
+// interface UserInfo {
+//   username: string;
+//   password: string;
+//   name: string;
+//   email: string;
+//   farm: string;
+//   phone: string;
+//   country: string;
+//   city: string;
+//   farmType: string;
+//   farmAcerage: string;
+//   cropsGrown: string;
+// }
+
+// interface AuthProps {
+//   authState?: {
+//     token: string | null;
+//     authenticated: boolean | null;
+//     loading: boolean | null;
+//   };
+//   onRegister?: (props: UserInfo) => Promise<any>;
+//   onLogin?: (email: string, password: string) => Promise<any>;
+//   onLogout?: () => Promise<any>;
+// }
+
+// const AuthContext = createContext<AuthProps>({});
+
+// from fetching /user/me
+interface UserData {
+  latitude: number;
+  _id: string;
+  username: string;
+  name: string;
+  farm: string;
+  city?: string;
+  password: string;
+  __v: number;
+  alert: boolean;
+  dateAdded: string;
+  latitute: number; // Note: There seems to be a typo in the data ("latitute" instead of "latitude")
+  longitude: number;
+  thresholdTemperature: number;
+  address?: string;
+}
+
+interface CropData {
+  _id: string;
+  userId: string;
+  cropType: string;
+  address: string;
+  plantedDate: string;
+  relativeMaturity: number;
+  daysToMaturity: number;
+  growingDegreeDays: number;
+  growthStagesData: GrowthStage[]; // Assuming GrowthStage is another interface or type definition
+  forecastedGDD?: any[] | null; // Adjust the type accordingly
+  __v: number;
+  historicalGDD?: number | null; // Adjust the type accordingly
+}
+
+interface GrowthStage {
+  stage: string;
+  date: string;
+  recommendation: string;
+  summary: string;
+  _id: string;
+}
+
+interface MonthlyTrendData {
+  _id: string; // Assuming _id is a date string
+  totalAmount: number;
+}
+
+// Interface for the array of MonthlyTrendData
+interface MonthlyTrends {
+  [index: number]: MonthlyTrendData;
+}
+
+interface Analytics {
+  lastWeekResults: LastWeekResult[];
+  totalExpense: number;
+  totalRevenue: number;
+}
+
+interface LastWeekResult {
+  _id: string;
+  name: string;
+  date: string;
+  type: string;
+  expenditureType?: string; // Assuming this property is optional and might be present in some cases
+  amount: number;
+  userId: string;
+  __v: number;
+}
+
+// Product Trends interface
+interface ProductTrend {
+  _id: string;
+  expenditureType: string;
+  totalAmount: number;
+  mostCommonName: string;
+  count: number;
+}
+
+const fetchData = (token: string) => (route: string, onComplete: Function) => {
+  return axios
+    .get(API_URL + route, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+    .then((res) => onComplete(res?.data))
+    .catch((e) => console.log(e + route));
+};
+// TODO: use context to prevent refetching of the same data
+interface HomePageData {
+  user: UserData;
+  crops: [CropData];
+  monthlyTrends: MonthlyTrendData;
+}
+
+export const useCropData = (cropId: string): CropData | null => {
+  const { authState } = useAuth();
+
+  const [cropData, setCropData] = useState<CropData | null>(null);
+
+  useEffect(() => {
+    fetchData(authState?.token || "")(`/crops/${cropId}`, (res: any) =>
+      setCropData(res || [])
+    );
+  }, [authState]);
+
+  return cropData;
+};
+
+export const useHomeData = () => {
+  const { authState } = useAuth();
+  const [user, setUser] = useState<UserData | null>(null);
+  const [crops, setCrops] = useState<[CropData] | null>(null);
+  const [monthlyTrendData, setMonthlyTrendData] =
+    useState<MonthlyTrendData | null>(null);
+
+  useEffect(() => {
+    fetchData(authState?.token || "")("/user/me", (res: any) =>
+      setUser(res?.user)
+    );
+    fetchData(authState?.token || "")("/crops", (res: any) =>
+      setCrops(res || [])
+    );
+    fetchData(authState?.token || "")(
+      "/finances/getMonthlyExpenses",
+      setMonthlyTrendData
+    );
+  }, [authState]);
+
+  return { user, crops, monthlyTrendData };
+};
+
+export const deleteCrop = (cropId: string, token: string) => {
+  axios
+    .delete(API_URL + `/crops/${cropId}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+    .then((res) => {
+      router.back();
+      Alert.alert("Crop deleted!");
+    })
+    .catch((e) => Alert.alert("Unable to delete crop"));
+};
+
+export const addCrop = (
+  cropType: string,
+  address: string,
+  plantedDate: string,
+  token: string
+) => {
+  axios
+    .post(
+      API_URL + `/crops/add`,
+      { cropType, address, plantedDate },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+    .then((res) => {
+      router.back();
+      Alert.alert("Crop added!");
+    })
+    .catch((e) => Alert.alert("Unable to add crop"));
+  // TODO: refetch on add
+};
+
+// financial data functions
+export const useFinancialData = () => {
+  const { authState } = useAuth();
+
+  const [income, setIncome] = useState<any>({});
+  const [expense, setExpense] = useState<any>({});
+
+  useEffect(() => {
+    fetchData(authState?.token || "")("/finances/?type=revenue", setIncome);
+    fetchData(authState?.token || "")("/finances/?type=expense", setExpense);
+  }, [authState]);
+
+  return { income, expense };
+};
+
+export const useProductTrends = (): ProductTrend[] | null => {
+  const { authState } = useAuth();
+  const [productTrends, setProductTrends] = useState<ProductTrend[] | null>(
+    null
+  );
+
+  useEffect(() => {
+    if (authState?.token) {
+      fetchData(authState.token)("/finances/getTrends", (res: any) => {
+        // Assuming the data is in the format that you expect
+        setProductTrends(res?.result);
+      });
+    }
+  }, [authState?.token]);
+
+  return productTrends;
+};
+
+export const useWeatherData = () => {
+  const [weatherData, setWeatherData] = useState<any>(null);
+
+  const { authState } = useAuth();
+
+  useEffect(() => {
+    // fetchData(authState?.token || "")("/finances/?type=revenue", setIncome);
+    // fetchData(authState?.token || "")("/finances/?type=expense", setExpense);
+    fetchData(authState?.token || "")("/weather", setWeatherData);
+  }, [authState]);
+
+  return { weatherData };
+};
+
+//{"data": {"current": {"clouds": 99, "dew_point": 295.21, "dt": 1715700541, "feels_like": 299.44, "humidity": 81, "pressure": 1011, "sunrise": 1715685443, "sunset": 1715729064, "temp": 298.71, "uvi": 6.77, "visibility": 10000, "weather": [ Array], "wind_deg": 208, "wind_gust": 6.37, "wind_speed": 6.26}, "daily": [[Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object]], "hourly": [[Objec], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object]], "lat": 0, "lon": -81.1168, "timezone": "Etc/GMT+5", "timezone_offset": -18000}}
+// potential weather conditions -- weatherData.data.current.weather.main
