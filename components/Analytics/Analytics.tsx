@@ -4,6 +4,8 @@ import { useState } from "react";
 import Analysis from "./Analysis";
 import Monthly from "./Monthly";
 import { data } from "./TestAnalyticsData";
+import StyledNavHeader from "../Styled/StyledNavHeader";
+import StyledTabContainer from "../Styled/StyledTabContainer";
 
 // import { Text, View} from "../../components/Themed";
 
@@ -18,30 +20,23 @@ export default function Home() {
     setPage(page);
   }
   return (
+    <StyledTabContainer>
+
       <View style={styles.container}>
           {/* Header Section */}
+            <StyledNavHeader title="Analytics" />
+
           <View style={styles.headerContainer}>
-              <View style={styles.centeredContainer}>
-
-              <Image
-                  style={styles.logo}
-                  source={require('../../assets/images/home-logo.png')}
-              />
-              </View>
-              <View style={styles.titleSection}>
-
-              <Image
-                  style={styles.titleIcon}
-                  source={require('../../assets/images/plant.png')}
-              />
-              <Text style={styles.title}>Analytics</Text> 
-              </View>
+              
           </View> 
 
           {/* Content Section */}
           {page === "Analysis" && <Analysis  setPage={changePage} data={data} curDate={date}/>}
           {page === "Monthly" && <Monthly  setPage={setPage} data={data} curDate={date}/>}
+
       </View> 
+      </StyledTabContainer>
+
   )
     
   

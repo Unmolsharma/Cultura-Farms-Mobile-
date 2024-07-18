@@ -3,6 +3,7 @@ import { Image, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import { Text, View } from "../Themed";
 import StyledTabContainer from "../Styled/StyledTabContainer";
 import { StyledProductTrendsComponent } from "../Styled/StyledProductTrendsComponent";
+import StyledNavHeader from "../Styled/StyledNavHeader";
 import StyledCropBox from "../Styled/StyledCropBox";
 import formatDate from "../functions/miscFunctions";
 import {
@@ -22,6 +23,7 @@ import StyledAnalysisGraph from "../Styled/StyledAnalysisGraph";
 
 import { data } from "../Analytics/TestAnalyticsData";
 import { lightGreen, tintColorLight, white } from "../../constants/Colors";
+import { router } from "expo-router";
 
 export default function Home() {
   const { crops, user } = useHomeData();
@@ -30,9 +32,7 @@ export default function Home() {
   const displayedCrops = crops?.slice(0, 2); // take first two crops to display
   const { weatherData } = useWeatherData();
   const { expense, income } = useFinancialData();
-  console.log("hello")
-  console.log(weather);
-  console.log("nice")
+  
   const curDate = new Date();
 
   return (
@@ -41,23 +41,9 @@ export default function Home() {
       <StyledTabContainer>
         <ScrollView>
           {/* Header that says home and notification button */}
-          <View style={styles.homeBannerContainer}>
-            <View>
-              <Text style={styles.homeText}>Home</Text>
-            </View>
-            <View style={styles.homeBannerIconContainer}>
-              <TouchableOpacity>
-                <MaterialIcons
-                  name="notifications-none"
-                  size={32}
-                  color="black"
-                />
-              </TouchableOpacity>
-              <TouchableOpacity>
-                <MaterialIcons name="chat" size={28} color="black" />
-              </TouchableOpacity>
-            </View>
-          </View>
+          <StyledNavHeader
+        title="Home"
+      />
           {/* Header with farm name and weather */}
           <View style={styles.welcomeBannerContainer}>
             <View style={styles.welcomeBannerWelcomeSection}>

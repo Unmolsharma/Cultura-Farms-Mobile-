@@ -8,6 +8,7 @@ import { getCityAndState } from "../../components/functions/findLocation";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import WeatherAlertsTab from "../../components/Weather/WeatherAlertsTab";
 import WeatherTab from "../../components/Weather/WeatherTab";
+import StyledNavHeader from "@/components/Styled/StyledNavHeader";
 
 const sampleData = [
   { quarter: 1, earnings: 13000 },
@@ -85,8 +86,8 @@ export default function Weather() {
             style={styles.image}
           />
         </View>
-
-        <View style={styles.homebar}>
+        <StyledNavHeader title="Weather"/>
+        {/* <View style={styles.homebar}>
           <View style={styles.homebarLeft}>
             <Image
               source={require("../../assets/images/crusty-man.jpeg")}
@@ -108,7 +109,7 @@ export default function Weather() {
               style={styles.margins}
             />
           </View>
-        </View>
+        </View> */}
 
         <View style={styles.navContainer}>
           <TouchableOpacity onPress={() => setActiveTab("Weather")}>

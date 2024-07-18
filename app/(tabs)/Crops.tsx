@@ -12,6 +12,8 @@ import StyledCropBoxMain from "../../components/Styled/StyledCropBoxMain";
 import formatDate from "../../components/functions/miscFunctions";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ScrollView } from "react-native";
+import StyledNavHeader from "@/components/Styled/StyledNavHeader";
+import StyledTabContainer from "@/components/Styled/StyledTabContainer";
 
 export default function Crops() {
   const { crops } = useHomeData();
@@ -23,8 +25,12 @@ export default function Crops() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>All Crops</Text>
+      <StyledNavHeader
+        title="Crops"
+      />
+
       <ScrollView style={styles.separator}>
+
         {crops &&
           crops?.map((crop, index) => (
             <StyledCropBoxMain
