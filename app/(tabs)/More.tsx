@@ -52,9 +52,10 @@ function Settings(props: { setPageState: (value: String) => void }) {
       <ScrollView>
         <View style={styles.contentContainer}>
           <Text style={styles.sectionTitle}>Other (Coming Soon!)</Text>
-          <MenuItem title="Soil Test Results" onPress={() => {}} />
-          <MenuItem title="Plant + Disease Detection" onPress={() => {}} />
-          <MenuItem title="My Notes" onPress={() => {}} />
+          <MenuItem title="Soil Test Results" onPress={() => props.navigation.navigate('ComingSoon')} />
+          <MenuItem title="Plant + Disease Detection" onPress={() => props.navigation.navigate('ComingSoon')} />
+          <MenuItem title="My Notes" onPress={() => props.navigation.navigate('ComingSoon')} />
+          <MenuItem title="AgroDashboard" onPress={() => props.navigation.navigate('ComingSoon')} />
           <View
             style={styles.separator}
             lightColor="#eee"
@@ -70,9 +71,9 @@ function Settings(props: { setPageState: (value: String) => void }) {
             darkColor="rgba(255,255,255,0.1)"
           ></View>
           <Text style={styles.sectionTitle}>Preferences</Text>
-          <MenuItem title="Language" onPress={() => {}} />
-          <MenuItem title="Dark Mode" onPress={() => {}} />
-          <MenuItem title="Suspend Alerts" onPress={() => {}} />
+          <MenuItem title="Language" onPress={() => props.navigation.navigate('ComingSoon')} />
+          <MenuItem title="Dark Mode" onPress={() => props.navigation.navigate('ComingSoon')} />
+          <MenuItem title="Suspend Alerts" onPress={() => props.navigation.navigate('ComingSoon')} />
         </View>
         <StyledButton title="Sign Out" onPress={onLogout} />
       </ScrollView>
