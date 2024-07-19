@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { Image, StyleSheet, TouchableOpacity } from "react-native";
-import { useHomeData, useProductTrends } from "../../components/UserContext";
+import { Image, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
+import { useHomeData } from "../../components/UserContext";
 import { Text, View } from "../../components/Themed";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ScrollView } from "react-native";
 import { getCityAndState } from "../../components/functions/findLocation";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import WeatherAlertsTab from "../../components/Weather/WeatherAlertsTab";
@@ -31,7 +30,7 @@ const sampleDataLine = [
   { x: 5, y: 7 },
 ];
 
-interface user {
+interface User {
   farm: string;
   latitute?: number; // Assuming latitude and longitude are optional
   longitude?: number;
@@ -42,10 +41,6 @@ interface user {
 interface Location {
   city: string;
   state: string;
-}
-
-interface TimeWindow {
-  timeWindow: number;
 }
 
 export default function Weather() {
@@ -71,14 +66,12 @@ export default function Weather() {
     }
   }, [user?.latitude, user?.longitude]);
 
-  type onValueChangeFunction = (value: number) => void;
-
-  const handleValueChange: onValueChangeFunction = (value) => {
+  const handleValueChange = (value: number) => {
     setTimeWindow(value);
   };
 
   return (
-    <SafeAreaView style={[styles.container, { flex: 1 }]}>
+    <SafeAreaView style={[styles.safeArea, styles.container]}>
       <ScrollView style={{ flex: 1 }}>
         <View style={styles.header}>
           <Image
@@ -86,30 +79,7 @@ export default function Weather() {
             style={styles.image}
           />
         </View>
-        <StyledNavHeader title="Weather"/>
-        {/* <View style={styles.homebar}>
-          <View style={styles.homebarLeft}>
-            <Image
-              source={require("../../assets/images/crusty-man.jpeg")}
-              style={[styles.pfp, styles.margins]}
-            />
-            <Text style={[styles.heading, styles.margins]}>Weather</Text>
-          </View>
-          <View style={styles.homebarRight}>
-            <Ionicons
-              name="notifications-outline"
-              color={"white"}
-              size={25}
-              style={styles.margins}
-            />
-            <Ionicons
-              name="chatbubble-outline"
-              color={"white"}
-              size={25}
-              style={styles.margins}
-            />
-          </View>
-        </View> */}
+        <StyledNavHeader title="Weather" />
 
         <View style={styles.navContainer}>
           <TouchableOpacity onPress={() => setActiveTab("Weather")}>
@@ -142,6 +112,9 @@ export default function Weather() {
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   rect: {
     flexDirection: "row",
     justifyContent: "center",
@@ -257,10 +230,8 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    // width: "100%",
     paddingHorizontal: 15,
     paddingVertical: 10,
-    // maxWidth: "98%",
     backgroundColor: "#fff",
     borderRadius: 10,
     marginBottom: 15,
@@ -273,10 +244,8 @@ const styles = StyleSheet.create({
   },
   dashboardContainer: {
     backgroundColor: "transparent",
-    // flex: 1,
     flexDirection: "row",
     justifyContent: "space-evenly",
-    // alignItems: "center",
     flexWrap: "wrap",
     gap: 15,
     maxWidth: "89%",
@@ -286,7 +255,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     gap: 15,
-    // width: "40%",
     padding: 20,
     paddingHorizontal: 30,
     backgroundColor: "#fff",
