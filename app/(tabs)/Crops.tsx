@@ -17,20 +17,17 @@ import StyledTabContainer from "@/components/Styled/StyledTabContainer";
 
 export default function Crops() {
   const { crops } = useHomeData();
-   const colorScheme = useColorScheme();
+  const colorScheme = useColorScheme();
   const themeTextStyle =
     colorScheme === "light" ? styles.lightThemeText : styles.darkThemeText;
   const containerThemeStyle =
     colorScheme === "dark" ? styles.lightContainer : styles.darkContainer;
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StyledNavHeader
-        title="Crops"
-      />
+    <SafeAreaView style={styles.safeArea}>
+      <StyledNavHeader title="Crops" />
 
       <ScrollView style={styles.separator}>
-
         {crops &&
           crops?.map((crop, index) => (
             <StyledCropBoxMain
@@ -53,6 +50,9 @@ export default function Crops() {
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     alignItems: "center",
