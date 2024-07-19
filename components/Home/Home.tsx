@@ -36,14 +36,11 @@ export default function Home() {
   const curDate = new Date();
 
   return (
-    // { pushed a bunch of style changes}
-    <SafeAreaView>
+    <SafeAreaView style={styles.safeArea}>
       <StyledTabContainer>
         <ScrollView>
           {/* Header that says home and notification button */}
-          <StyledNavHeader
-        title="Home"
-      />
+          <StyledNavHeader title="Home" />
           {/* Header with farm name and weather */}
           <View style={styles.welcomeBannerContainer}>
             <View style={styles.welcomeBannerWelcomeSection}>
@@ -52,18 +49,16 @@ export default function Home() {
               {/* TODO: Add address, temperature and weather details here */}
             </View>
             <View style={styles.welcomeBannerInfoSection}>
-              {/* <Text style={styles.infoText}>{user?.city}</Text} */}
+              {/* <Text style={styles.infoText}>{user?.city}</Text> */}
               <Text style={styles.infoText}>{user?.address ?? user?.city}</Text>
               <Text style={styles.infoText}>|</Text>
               <Text style={styles.infoText}>
-                {Math.round(weather.weatherData?.data?.current?.temp) - 273 ||
-                  ""}
-                ° C 
+                {Math.round(weather.weatherData?.data?.current?.temp) - 273 || ""}
+                ° C
               </Text>
               <Text style={styles.infoText}>|</Text>
               <Text style={[styles.infoText, styles.capitalize]}>
-                {weather.weatherData?.data?.current?.weather?.[0]
-                  ?.description || ""}
+                {weather.weatherData?.data?.current?.weather?.[0]?.description || ""}
               </Text>
             </View>
           </View>
@@ -119,12 +114,14 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   // Home Banner Styling
   homeBannerContainer: {
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-
     alignItems: "center",
     width: "100%",
     padding: 20,
@@ -140,7 +137,6 @@ const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: "bold",
   },
-
   capitalize: {
     textTransform: "capitalize",
   },
@@ -154,21 +150,18 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     backgroundColor: "#fff",
     borderRadius: 10,
-
     paddingBottom: 20,
   },
   welcomeBannerWelcomeSection: {
     display: "flex",
     flexDirection: "row",
     alignItems: "flex-start",
-
     width: "100%",
   },
   welcomeBannerInfoSection: {
     display: "flex",
     flexDirection: "row",
     alignItems: "flex-start",
-
     width: "100%",
   },
   welcomeText: {
@@ -183,10 +176,8 @@ const styles = StyleSheet.create({
   },
   infoText: {
     fontSize: 15,
-
     marginRight: 10,
   },
-
   // Crop Information Styling
   cropSection: {
     display: "flex",
@@ -194,28 +185,21 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "space-around",
     backgroundColor: "#fff",
-
     width: "100%",
-
     padding: 5,
     borderRadius: 10,
   },
-
   productTrendSection: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
-
     width: "90%",
     marginLeft: "5%",
     marginBottom: "5%",
     padding: 20,
     backgroundColor: "#fff",
-
     borderRadius: 2,
-
     elevation: 2,
-
     marginTop: -15,
     zIndex: 100,
   },
