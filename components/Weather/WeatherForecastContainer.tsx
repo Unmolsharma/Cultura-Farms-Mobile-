@@ -1,13 +1,7 @@
 import { Text, View } from "../Themed";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { ScrollView } from "react-native";
-import React, { useState, useEffect } from "react";
-import { Image, StyleSheet, TouchableOpacity } from "react-native";
-import { timeEnd } from "console";
-import { getWeatherIcon } from "../functions/miscWeatherFunctions";
-import { Asset } from "expo-asset";
-import { icons } from "../../outputs/WeatherIcons";
-import WeatherIcon from "../../components/Weather/WeatherIcon";
+import React from "react";
+import { StyleSheet } from "react-native";
 
 type WeatherForecastContainerProps = {
   time: number;
@@ -19,15 +13,20 @@ export default function WeatherForecastContainer(
   props: WeatherForecastContainerProps
 ) {
   return (
-    <View style={styles.weatherContainer}>
-      <Text style={styles.timeText}>{props.time}</Text>
-      {/* <WeatherIcon iconName={props.icon} width={50} height={50} /> */}
-      <Text style={styles.timeText}>{props.temp}°C</Text>
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.weatherContainer}>
+        <Text style={styles.timeText}>{props.time}</Text>
+        {/* <WeatherIcon iconName={props.icon} width={50} height={50} /> */}
+        <Text style={styles.timeText}>{props.temp}°C</Text>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   weatherContainer: {
     display: "flex",
     flexDirection: "column",
