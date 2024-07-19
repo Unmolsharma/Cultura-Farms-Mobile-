@@ -19,8 +19,6 @@ import StyledSignupText from "../Styled/StyledText";
 
 import StyledTextLink from "../Styled/StyledTextLink";
 
-// import { AddressInfo, FarmInfo, FarmName, PhoneInfo } from "./FormComponents";
-
 const RegistrationInfo: React.FC<{
   userInfo: UserInfo;
   updateFormValue: Function;
@@ -29,7 +27,7 @@ const RegistrationInfo: React.FC<{
 }> = ({ userInfo, updateFormValue, back, handleSignUp }) => {
   const [activeBtn, setActiveBtn] = useState<number>(0);
   return (
-    <View>
+    <SafeAreaView style={styles.safeArea}>
       <TouchableOpacity
         onPress={() => {
           if (activeBtn === 0) {
@@ -41,11 +39,10 @@ const RegistrationInfo: React.FC<{
       >
         <Image
           source={require("../../assets/images/back-black.png")}
-          // style={styles.backBtn}
+          style={styles.backBtn}
         />
       </TouchableOpacity>
-      <SafeAreaView>
-        {/* <Text>A few details...</Text> */}
+      <View>
         <Dots activeBtn={activeBtn} />
         {activeBtn === 0 && (
           <FarmName userInfo={userInfo} updateFormValue={updateFormValue} />
@@ -59,10 +56,6 @@ const RegistrationInfo: React.FC<{
         {activeBtn === 3 && (
           <FarmInfo userInfo={userInfo} updateFormValue={updateFormValue} />
         )}
-        {/* {activeBtn === 4 && (
-        <HarvestInfo userInfo={userInfo} updateFormValue={updateFormValue} />
-      )} */}
-        {/* TODO: call registration route then redirect to login page */}
         <StyledButton
           title="Next"
           onPress={async () => {
@@ -75,8 +68,8 @@ const RegistrationInfo: React.FC<{
             }
           }}
         />
-      </SafeAreaView>
-    </View>
+      </View>
+    </SafeAreaView>
   );
 };
 
@@ -100,6 +93,11 @@ const Dots = ({ activeBtn }: { activeBtn: number }) => {
 };
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+  },
   backBtn: { width: 30, height: 30, top: 30, left: 30, position: "absolute" },
   pastBtn: {
     padding: 5,
@@ -135,7 +133,6 @@ const styles = StyleSheet.create({
   },
   text: {
     width: "100%",
-    // backgroundColor: "black",
     textAlign: "center",
   },
   padding: {
@@ -146,14 +143,14 @@ const styles = StyleSheet.create({
 
 const FarmName = (props: { userInfo: UserInfo; updateFormValue: Function }) => {
   return (
-    <>
+    <SafeAreaView>
       <StyledSignupText>A few Details...</StyledSignupText>
       <StyledInput
         placeholder="Farm Name"
         value={props.userInfo.farm}
         onChangeText={(text: string) => props.updateFormValue("farm", text)}
       />
-    </>
+    </SafeAreaView>
   );
 };
 
@@ -162,22 +159,23 @@ const PhoneInfo = (props: {
   updateFormValue: Function;
 }) => {
   return (
-    <>
+    <SafeAreaView>
       <StyledSignupText>We're getting closer!</StyledSignupText>
       <StyledInput
         placeholder="Phone Number"
         value={props.userInfo.phone}
         onChangeText={(text: string) => props.updateFormValue("phone", text)}
       />
-    </>
+    </SafeAreaView>
   );
 };
+
 const AddressInfo = (props: {
   userInfo: UserInfo;
   updateFormValue: Function;
 }) => {
   return (
-    <>
+    <SafeAreaView>
       <StyledSignupText>Almost There...</StyledSignupText>
       <StyledInput
         placeholder="Farm Street Address"
@@ -191,19 +189,18 @@ const AddressInfo = (props: {
         value={props.userInfo.city}
         onChangeText={(text: string) => props.updateFormValue("city", text)}
       />
-      {/* TODO: dropdown */}
       <StyledInput
         placeholder="Country"
         value={props.userInfo.country}
         onChangeText={(text: string) => props.updateFormValue("country", text)}
       />
-    </>
+    </SafeAreaView>
   );
 };
 
 const FarmInfo = (props: { userInfo: UserInfo; updateFormValue: Function }) => {
   return (
-    <>
+    <SafeAreaView>
       <StyledSignupText>Just a few more...</StyledSignupText>
       <StyledInput
         placeholder="Farm type"
@@ -217,7 +214,6 @@ const FarmInfo = (props: { userInfo: UserInfo; updateFormValue: Function }) => {
           props.updateFormValue("farmAcerage", text)
         }
       />
-      {/* TODO: dropdown */}
       <StyledInput
         placeholder="cropsGrown"
         value={props.userInfo.cropsGrown}
@@ -225,31 +221,8 @@ const FarmInfo = (props: { userInfo: UserInfo; updateFormValue: Function }) => {
           props.updateFormValue("cropsGrown", text)
         }
       />
-    </>
+    </SafeAreaView>
   );
 };
-// const HarvestInfo = (userInfo: UserInfo, updateFormValue: Function) => {
-//   return (
-//     <>
-//       <Text>One more...</Text>
-//       <TextInput
-//         placeholder="Farm Street Address"
-//         value={userInfo.farm}
-//         onChangeText={(text) => updateFormValue("farm", text)}
-//       />
-//       <TextInput
-//         placeholder="City"
-//         value={userInfo.farm}
-//         onChangeText={(text) => updateFormValue("city", text)}
-//       />
-//       {/* TODO: dropdown */}
-//       <TextInput
-//         placeholder="Country"
-//         value={userInfo.farm}
-//         onChangeText={(text) => updateFormValue("country", text)}
-//       />
-//     </>
-//   );
-// };
 
 export default RegistrationInfo;
