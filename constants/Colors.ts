@@ -8,7 +8,7 @@ export const yellow = "#FFD800";
 export const darkGreen = "#628473";
 export const paleGreen = "#84a98c";
 export const lightGray = "#C1C1C1";
-const darkGray = "#777777";
+export const darkGray = "#777777";
 const black = "#000000";
 
 export default {

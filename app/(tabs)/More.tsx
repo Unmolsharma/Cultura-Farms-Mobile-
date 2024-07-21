@@ -15,6 +15,7 @@ import { darkGreen, lightGreen } from "../../constants/Colors";
 import { ScrollView, TouchableOpacity } from "react-native";
 
 import EditProfile from "../../components/More/EditProfile";
+import { Link } from "expo-router";
 
 export default function Home() {
   const [pageState, setPageState] = useState("Settings");
@@ -53,8 +54,8 @@ function Settings(props: { setPageState: (value: String) => void }) {
         <View style={styles.contentContainer}>
           <Text style={styles.sectionTitle}>Other (Coming Soon!)</Text>
           <MenuItem title="Soil Test Results" onPress={() => props.navigation.navigate('ComingSoon')} />
-          <MenuItem title="Plant + Disease Detection" onPress={() => props.navigation.navigate('ComingSoon')} />
-          <MenuItem title="My Notes" onPress={() => props.navigation.navigate('ComingSoon')} />
+            <MenuItem title="Plant + Disease Detection" onPress={() => props.navigation.navigate('ComingSoon')} />
+          <MenuLink title="My Notes" href="/Notes" />
           <MenuItem title="AgroDashboard" onPress={() => props.navigation.navigate('ComingSoon')} />
           <View
             style={styles.separator}
@@ -89,6 +90,17 @@ function MenuItem(props: { title: string; onPress: () => void }) {
       </View>
     </TouchableOpacity>
   );
+}
+
+function MenuLink(props: {title: string; href: string}) {
+  return (
+    <Link href={props.href} style={styles.menuItemContainer}>
+      <Text style={styles.menuItemText}>{props.title}</Text>
+      <MaterialIcons name="arrow-forward-ios" size={18} color="black" />
+    </Link>
+  )
+
+
 }
 
 const styles = StyleSheet.create({

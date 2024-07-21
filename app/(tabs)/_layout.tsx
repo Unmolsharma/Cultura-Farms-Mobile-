@@ -101,6 +101,34 @@ export default function AppLayout() {
           headerShown: false,
         }}
         />
+      <Tabs.Screen 
+        name="index"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+        />
+      <Tabs.Screen
+        name="Notes"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+        />
+      <Tabs.Screen
+        name="Note"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+        />
+      <Tabs.Screen 
+        name="ComingSoon"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+        />
 
     </Tabs>
   );
