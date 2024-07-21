@@ -33,7 +33,10 @@ export default function Market() {
 
   return (
     <SafeAreaView>
-      <StyledBackButton onPress={() => router.push("/Crops")} style={backThemeStyle} />
+      <StyledBackButton
+        onPress={() => router.push("/Crops")}
+        style={backThemeStyle}
+      />
       <ScrollView>
         <View style={[styles.container, containerThemeStyle]}>
           <Text style={[styles.heading, themeTextStyle]}>{data?.cropType}</Text>
@@ -118,7 +121,7 @@ const styles = StyleSheet.create({
   },
   delete: {
     marginTop: 20,
-    backgroundColor: "#67CC77",
+    backgroundColor: "#1c804d",
   },
   heading: {
     marginBottom: 3,
@@ -131,7 +134,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   highlight: {
-    color: "#67CC77",
+    color: "#1c804d",
     fontSize: 20,
     marginTop: 10,
   },

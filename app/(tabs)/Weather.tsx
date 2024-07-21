@@ -78,15 +78,17 @@ export default function Weather() {
   };
 
   return (
-    <SafeAreaView style={[styles.container, { flex: 1 }]}>
-      <ScrollView style={{ flex: 1 }}>
+    <SafeAreaView
+      style={[styles.container, { flex: 1, backgroundColor: "white" }]}
+    >
+      <ScrollView style={{ flex: 1, backgroundColor: "#ffffff" }}>
         <View style={styles.header}>
           <Image
             source={require("../../assets/images/home-logo.png")}
             style={styles.image}
           />
         </View>
-        <StyledNavHeader title="Weather"/>
+        <StyledNavHeader title="Weather" />
         {/* <View style={styles.homebar}>
           <View style={styles.homebarLeft}>
             <Image
@@ -116,7 +118,7 @@ export default function Weather() {
             <Text
               style={[
                 styles.navSelect,
-                { color: activeTab === "Weather" ? "green" : "white" },
+                { color: activeTab === "Weather" ? "green" : "black" },
               ]}
             >
               Weather
@@ -127,7 +129,7 @@ export default function Weather() {
             <Text
               style={[
                 styles.navSelect,
-                { color: activeTab === "WeatherAlerts" ? "green" : "white" },
+                { color: activeTab === "WeatherAlerts" ? "green" : "black" },
               ]}
             >
               Weather Alerts
