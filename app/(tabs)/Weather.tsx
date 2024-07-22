@@ -86,7 +86,7 @@ export default function Weather() {
             <Text
               style={[
                 styles.navSelect,
-                { color: activeTab === "Weather" ? "green" : "white" },
+                { color: activeTab === "Weather" ? "green" : "black" },
               ]}
             >
               Weather
@@ -97,7 +97,7 @@ export default function Weather() {
             <Text
               style={[
                 styles.navSelect,
-                { color: activeTab === "WeatherAlerts" ? "green" : "white" },
+                { color: activeTab === "WeatherAlerts" ? "green" : "black" },
               ]}
             >
               Weather Alerts

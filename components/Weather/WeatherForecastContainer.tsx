@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    backgroundColor: "#67CC77",
+    backgroundColor: "#1c804d",
     color: "white",
     maxWidth: 85,
     height: 160,

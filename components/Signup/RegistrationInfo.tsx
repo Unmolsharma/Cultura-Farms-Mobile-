@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   backBtn: { width: 30, height: 30, top: 30, left: 30, position: "absolute" },
   pastBtn: {
     padding: 5,
-    backgroundColor: "#67CC77",
+    backgroundColor: "#1c804d",
     width: 10,
     height: 10,
     borderRadius: 100,

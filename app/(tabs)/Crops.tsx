@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "#67CC77",
+    backgroundColor: "#1c804d",
     alignSelf: "center",
     marginTop: 15,
     paddingVertical: 5,
