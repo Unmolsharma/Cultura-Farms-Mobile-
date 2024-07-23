@@ -1,4 +1,4 @@
-import { Text, View, StyleSheet, Image, Button, Dimensions, StatusBar} from "react-native";
+import { Text, View, StyleSheet, Image, Button, Dimensions, StatusBar, Touchable, TouchableOpacity} from "react-native";
 import { useState } from "react";
 
 import StyledNavHeader from "../Styled/StyledNavHeader";
@@ -7,14 +7,54 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { DummyNotes } from "./DummyNotes";
 import StyledDropdown from "../Styled/StyledDropdown";
 import StyledButton from "../Styled/StyledButton";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { darkGray, lightGray, lightGreen, lilac } from "@/constants/Colors";
+import { MaterialCommunityIcons, MaterialIcons } from "@expo/vector-icons";
 
+const notesPerPage = 5
 export default function Home() {
     let [notes, setNotes] = useState(DummyNotes);
     let [page, setPage] = useState(0);
 
+    function deleteNote(){
+        console.log("Delete Note")
+    }
+
+    function changePage(value: number){
+        if (value < 0 || value*notesPerPage > notes.length){
+            return;
+        }
+        setPage(value);
+    }
+
+    function openNote(data:any){
+        router.setParams(data);
+        router.push("/Note")
+
+    }
+
+    function Note(props: any){
+        // router.setParams({title: props.title, content: props.content, date: props.date});
+        return(
+            <View>
+                <View style={styles.noteContainer}>
+                    {/* <TouchableOpacity style={styles.noteTitle} onPress={()=>openNote({title: props.title, content: props.content, date: props.date})}>
+                        <Text style={styles.noteTitle}>{props.title}</Text>
+                    </TouchableOpacity> */}
+                    <Link href={{pathname:"/Note", params:{title: props.title, content: props.content, date: props.date}}} style={styles.noteTitle}>
+                        <Text style={styles.noteTitle}>{props.title}</Text>
+                    </Link>
+                    <Text style={styles.noteText}>Crop</Text>
+                    <Text style={styles.noteText}>{new Date(props.date).toLocaleDateString()}</Text>
+                    <TouchableOpacity onPress={()=>{deleteNote();}} style={styles.noteIcon}>
+                        <MaterialCommunityIcons name="trash-can" style={styles.noteIcon} size={24}color="black" />
+                    </TouchableOpacity>
+                </View>
+                <View style={styles.noteUnderline}/>
+
+            </View>
+        )
+    }
   return (
     <SafeAreaView>
         <StyledTabContainer>
@@ -44,8 +84,17 @@ export default function Home() {
                         ))}
                     </View>
                 </View>
-                <View style={{ }}>
-                    <StyledButton title="Add Note" onPress={()=>{console.log("Add Note")}}/>
+                <View>
+                    <View style={styles.bottomSection}>
+                        <Text style={styles.bottomLeftText}>Showing {page*notesPerPage+1}-{page*notesPerPage+notesPerPage} of {notes.length} notes</Text>
+                        <View style={styles.bottomRightContainer}>
+                            <StyledButton title="Previous" onPress={()=>{changePage(page-1)}}/>
+                            <StyledButton title="Next" onPress={()=>{changePage(page+1)}}/>
+                        </View>
+                    </View>
+                    <View style={{ }}>
+                        <StyledButton title="Add Note" onPress={()=>{console.log("Add Note")}}/>
+                    </View>
                 </View>
             </View> 
 
@@ -56,20 +105,6 @@ export default function Home() {
   )
 }
 
-function Note(props: any){
-    return(
-        // <Link href={{pathname:"/Note", params:{title: props.title, content: props.content}}}>
-            <View style={styles.noteContainer}>
-                <Link style={styles.noteTitle} href={{pathname:"/Note", params:{title: props.title, content: props.content}}}>
-                    <Text style={styles.noteTitle}>{props.title}</Text>
-                </Link>
-                <Text style={styles.noteText}></Text>
-                <Text style={styles.noteText}>{new Date(props.date).toLocaleDateString()}</Text>
-                <Text style={styles.noteText}></Text>
-            </View>
-        // </Link>
-    )
-}
 const styles = StyleSheet.create({
   topMargin:{
     marginTop: 50,
@@ -149,5 +184,45 @@ const styles = StyleSheet.create({
         fontSize: 16,
         textAlign: "center",
         marginHorizontal: 5,
-    }
+    },
+    noteIcon:{
+        flex: 1,
+        fontSize: 22,
+        textAlign: "center",
+        marginHorizontal: 5,
+    },
+    noteUnderline:{
+        backgroundColor: lightGray,
+        // width: "100%",
+        // marginHorizontal: 20,
+        height: 1,
+        marginBottom: 30,
+    },
+    // Bottom section selection
+    bottomSection:{
+        display: "flex",
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        paddingHorizontal: 20,
+        // marginBottom: 20,
+    },
+    bottomLeftText:{
+        fontSize: 14,
+        color: darkGray,
+    },
+    bottomRightContainer:{
+        display: "flex",
+        flexDirection: "row",
+        
+    },
+    bottomRightButton:{
+        backgroundColor: lightGray,
+        padding: 10,
+        borderRadius: 5,
+    },
+    bottomRightText:{
+        fontSize: 16,
+        color: darkGray,
+    },
 });
