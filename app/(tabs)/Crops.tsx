@@ -10,7 +10,6 @@ import { useHomeData } from "../../components/UserContext";
 import { router } from "expo-router";
 import StyledCropBoxMain from "../../components/Styled/StyledCropBoxMain";
 import formatDate from "../../components/functions/miscFunctions";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { ScrollView } from "react-native";
 import StyledNavHeader from "@/components/Styled/StyledNavHeader";
 import StyledTabContainer from "@/components/Styled/StyledTabContainer";
@@ -24,7 +23,7 @@ export default function Crops() {
     colorScheme === "dark" ? styles.lightContainer : styles.darkContainer;
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <StyledNavHeader title="Crops" />
 
       <ScrollView style={styles.separator}>
@@ -45,7 +44,7 @@ export default function Crops() {
           <Text style={[styles.mainText, themeTextStyle]}>Add crop</Text>
         </TouchableOpacity>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
