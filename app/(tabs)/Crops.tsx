@@ -24,8 +24,10 @@ export default function Crops() {
     colorScheme === "dark" ? styles.lightContainer : styles.darkContainer;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <StyledNavHeader title="Crops" />
+    <View style={styles.container}>
+      <SafeAreaView>
+        <StyledNavHeader title="Crops" />
+      </SafeAreaView>
 
       <ScrollView style={styles.separator}>
         {crops &&
@@ -45,14 +47,11 @@ export default function Crops() {
           <Text style={[styles.mainText, themeTextStyle]}>Add crop</Text>
         </TouchableOpacity>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-  },
   container: {
     flex: 1,
     alignItems: "center",
