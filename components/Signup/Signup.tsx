@@ -1,8 +1,5 @@
 import React, { useState } from "react";
-import {
-  Alert,
-  SafeAreaView,
-} from "react-native";
+import { Alert, SafeAreaView } from "react-native";
 import { router } from "expo-router";
 import { useAuth } from "../AuthContext";
 import AuthInfo from "./AuthInfo";
@@ -68,8 +65,7 @@ const Signup: React.FC<{}> = () => {
   };
 
   return (
-    <SafeAreaView>
-      {/* <Text>Sign Up for cultura</Text> */}
+    <SafeAreaView style={{ flex: 1 }}>
       {currPage === CurrPageType.AUTH && (
         <AuthInfo
           userInfo={userInfo}
@@ -85,13 +81,6 @@ const Signup: React.FC<{}> = () => {
           handleSignUp={handleSignUp}
         />
       )}
-      {/* <TextInput
-        placeholder="Username"
-        value={userInfo.username}
-        onChangeText={(text) => setUserInfo({ ...userInfo, username: text })}
-      /> */}
-      {/* Add more TextInput fields for other user information */}
-      {/* <Button title="Sign Up" onPress={handleSignUp} /> */}
     </SafeAreaView>
   );
 };

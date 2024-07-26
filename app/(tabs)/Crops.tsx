@@ -24,7 +24,10 @@ export default function Crops() {
 
   return (
     <View style={styles.container}>
-      <StyledNavHeader title="Crops" />
+      <SafeAreaView>
+        <StyledNavHeader title="Crops" />
+      </SafeAreaView>
+
 
       <ScrollView style={styles.separator}>
         {crops &&

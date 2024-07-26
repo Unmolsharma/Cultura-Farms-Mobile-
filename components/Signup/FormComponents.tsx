@@ -1,6 +1,8 @@
+import React from "react";
 import StyledInput from "../Styled/StyledInput";
 import StyledSignupText from "../Styled/StyledText";
 import { UserInfo } from "./Signup";
+import { SafeAreaView, StyleSheet } from "react-native-safe-area-context";
 
 export const FarmName = ({
   userInfo,
@@ -10,14 +12,14 @@ export const FarmName = ({
   updateFormValue: Function;
 }) => {
   return (
-    <>
+    <SafeAreaView style={styles.safeArea}>
       <StyledSignupText>A few Details...</StyledSignupText>
       <StyledInput
         placeholder="Farm Name"
         value={userInfo.farm}
         onChangeText={(text: string) => updateFormValue("farm", text)}
       />
-    </>
+    </SafeAreaView>
   );
 };
 
@@ -29,16 +31,17 @@ export const PhoneInfo = ({
   updateFormValue: Function;
 }) => {
   return (
-    <>
+    <SafeAreaView style={styles.safeArea}>
       <StyledSignupText>We're getting closer!</StyledSignupText>
       <StyledInput
         placeholder="Phone Number"
         value={userInfo.phone}
         onChangeText={(text: string) => updateFormValue("phone", text)}
       />
-    </>
+    </SafeAreaView>
   );
 };
+
 export const AddressInfo = ({
   userInfo,
   updateFormValue,
@@ -47,7 +50,7 @@ export const AddressInfo = ({
   updateFormValue: Function;
 }) => {
   return (
-    <>
+    <SafeAreaView style={styles.safeArea}>
       <StyledSignupText>Almost There...</StyledSignupText>
       <StyledInput
         placeholder="Farm Street Address"
@@ -65,9 +68,10 @@ export const AddressInfo = ({
         value={userInfo.country}
         onChangeText={(text: string) => updateFormValue("country", text)}
       />
-    </>
+    </SafeAreaView>
   );
 };
+
 export const FarmInfo = ({
   userInfo,
   updateFormValue,
@@ -76,7 +80,7 @@ export const FarmInfo = ({
   updateFormValue: Function;
 }) => {
   return (
-    <>
+    <SafeAreaView style={styles.safeArea}>
       <StyledSignupText>Just a few more...</StyledSignupText>
       <StyledInput
         placeholder="Farm type"
@@ -84,45 +88,24 @@ export const FarmInfo = ({
         onChangeText={(text: string) => updateFormValue("farmType", text)}
       />
       <StyledInput
-        placeholder="farmAcerage"
+        placeholder="Farm Acerage"
         value={userInfo.farmAcerage}
         onChangeText={(text: string) => updateFormValue("farmAcerage", text)}
       />
       {/* TODO: dropdown */}
       <StyledInput
-        placeholder="cropsGrown"
+        placeholder="Crops Grown"
         value={userInfo.cropsGrown}
         onChangeText={(text: string) => updateFormValue("cropsGrown", text)}
       />
-    </>
+    </SafeAreaView>
   );
 };
-// export   // const HarvestInfo = ({
-//   userInfo,
-//   updateFormValue,
-// }: {
-//   userInfo: UserInfo;
-//   updateFormValue: Function;
-// }) => {
-//   return (
-//     <>
-//       <Text>One more...</Text>
-//       <TextInput
-//         placeholder="Farm Street Address"
-//         value={userInfo.farm}
-//         onChangeText={(text:string) => updateFormValue("farm", text)}
-//       />
-//       <TextInput
-//         placeholder="City"
-//         value={userInfo.farm}
-//         onChangeText={(text:string) => updateFormValue("city", text)}
-//       />
-//       {/* TODO: dropdown */}
-//       <TextInput
-//         placeholder="Country"
-//         value={userInfo.farm}
-//         onChangeText={(text:string) => updateFormValue("country", text)}
-//       />
-//     </>
-//   );
-// };
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 16,
+  },
+});

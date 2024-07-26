@@ -1,9 +1,9 @@
 import { Text, View } from "../Themed";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ScrollView } from "react-native";
-import React, { useState, useEffect } from "react";
+import React from "react";
 import WeatherCropContainer from "./WeatherCropContainer";
-import { Image, StyleSheet, TouchableOpacity } from "react-native";
+import { StyleSheet } from "react-native";
 
 export default function WeatherAlerts() {
   return (
