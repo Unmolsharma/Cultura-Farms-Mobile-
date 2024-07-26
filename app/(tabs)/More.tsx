@@ -6,6 +6,7 @@ import StyledButton from "../../components/Styled/StyledButton";
 import { useAuth } from "../../components/AuthContext";
 import { darkGreen, lightGreen } from "../../constants/Colors";
 import EditProfile from "../../components/More/EditProfile";
+import { Link, router } from "expo-router";
 
 export default function Home() {
   const [pageState, setPageState] = useState("Settings");
@@ -83,6 +84,7 @@ function MenuItem(props: { title: string; onPress: () => void }) {
     </TouchableOpacity>
   );
 }
+
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -165,5 +167,6 @@ const styles = StyleSheet.create({
   menuItemText: {
     fontSize: 16,
     color: "black",
+    
   },
 });

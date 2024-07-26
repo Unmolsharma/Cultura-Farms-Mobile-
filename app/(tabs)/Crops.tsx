@@ -10,7 +10,6 @@ import { useHomeData } from "../../components/UserContext";
 import { router } from "expo-router";
 import StyledCropBoxMain from "../../components/Styled/StyledCropBoxMain";
 import formatDate from "../../components/functions/miscFunctions";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { ScrollView } from "react-native";
 import StyledNavHeader from "@/components/Styled/StyledNavHeader";
 import StyledTabContainer from "@/components/Styled/StyledTabContainer";
@@ -28,6 +27,7 @@ export default function Crops() {
       <SafeAreaView>
         <StyledNavHeader title="Crops" />
       </SafeAreaView>
+
 
       <ScrollView style={styles.separator}>
         {crops &&
