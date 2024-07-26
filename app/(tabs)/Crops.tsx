@@ -13,6 +13,7 @@ import formatDate from "../../components/functions/miscFunctions";
 import { ScrollView } from "react-native";
 import StyledNavHeader from "@/components/Styled/StyledNavHeader";
 import StyledTabContainer from "@/components/Styled/StyledTabContainer";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Crops() {
   const { crops } = useHomeData();

@@ -54,6 +54,15 @@ interface UserData {
   address?: string;
 }
 
+interface NoteData {
+  _id: string;
+  userId: string;
+  cropType: string;
+  title: string;
+  date: Date;
+  noteText: string;
+}
+
 interface CropData {
   _id: string;
   userId: string;
@@ -68,6 +77,8 @@ interface CropData {
   __v: number;
   historicalGDD?: number | null; // Adjust the type accordingly
 }
+
+
 
 interface GrowthStage {
   stage: string;
@@ -142,6 +153,72 @@ export const useCropData = (cropId: string): CropData | null => {
   }, [authState]);
 
   return cropData;
+};
+
+export const useNoteData = (notesId: string): NoteData | null => {
+  const { authState } = useAuth();
+
+  const [noteData, setNoteData] = useState<NoteData | null>(null);
+
+  useEffect(() => {
+    fetchData(authState?.token || "")(`/notes/${notesId}`, (res: any) =>
+      setNoteData(res || [])
+    );
+  }, [authState]);
+
+  return noteData;
+};
+
+export const useNotesData = () => {
+  const { authState } = useAuth();
+  const [notes, setNotes] = useState<[NoteData] | null>(null);
+
+  useEffect(() => {
+    fetchData(authState?.token || "")("/notes", (res: any) =>
+      setNotes(res || [])
+    );
+  }, [authState]);
+
+  return {notes};
+};
+
+export const deleteNote = (notesId: string, token: string) => {
+  axios
+    .delete(API_URL + `/notes/${notesId}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+    .then((res) => {
+      router.back();
+      Alert.alert("Note deleted!");
+    })
+    .catch((e) => Alert.alert("Unable to delete your Note!"));
+};
+
+export const addNote = (
+  cropType: string,
+  title: string,
+  date: Date,
+  token: string,
+  noteText: string,
+) => {
+  axios
+    .post(
+      API_URL + `/notes/add`,
+      { cropType, title, date, noteText },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+    .then((res) => {
+      router.back();
+      Alert.alert("Note added!");
+    })
+    .catch((e) =>{console.error(e.response.data); Alert.alert("Unable to add Note!")});
+  // TODO: refetch on add
 };
 
 export const useHomeData = () => {

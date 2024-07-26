@@ -129,6 +129,13 @@ export default function AppLayout() {
           headerShown: false,
         }}
         />
+      <Tabs.Screen 
+        name="AddNote"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+        />
 
     </Tabs>
   );
