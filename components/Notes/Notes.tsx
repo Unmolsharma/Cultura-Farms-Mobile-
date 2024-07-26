@@ -93,7 +93,7 @@ export default function Home() {
                         </View>
                     </View>
                     <View style={{ }}>
-                        <StyledButton title="Add Note" onPress={()=>{console.log("Add Note")}}/>
+                        <StyledButton title="Add Note"  onPress={() => router.push('/AddNote')}/>
                     </View>
                 </View>
             </View> 
