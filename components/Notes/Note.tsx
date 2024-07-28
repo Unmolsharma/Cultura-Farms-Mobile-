@@ -5,19 +5,29 @@ import StyledNavHeader from "../Styled/StyledNavHeader";
 import StyledTabContainer from "../Styled/StyledTabContainer";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { DummyNotes } from "./DummyNotes";
+import { useNoteData } from "../UserContext";
 import StyledDropdown from "../Styled/StyledDropdown";
 import StyledButton from "../Styled/StyledButton";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useRoute } from "@react-navigation/native";
 import { lightGray } from "@/constants/Colors";
 import { MaterialIcons } from "@expo/vector-icons";
+import { useAuth } from "../AuthContext";
 
 export default function Home() {
     const navigation = useNavigation();
+    const local = useLocalSearchParams();
+    const data = useNoteData(local?.notes as string);
+    console.log(data);
     const router = useRouter();
+    const { authState } = useAuth();
     const params = useLocalSearchParams();
-    const { title = "Note", content = "Description", date="" } = params;
+    console.log(params);
+    const { title = "data?.title" || "Yes", content = data?.noteText, date="", cropType="Crop"} = params;
+    console.log("new params: ");
+    console.log(params);
 
+  
     const updateNote = (value:any) => {
         console.log("Update Note:", value)
     }
@@ -26,13 +36,14 @@ export default function Home() {
         <StyledTabContainer>
                 <View style={styles.container}>
                   {/* Back Button */}
-                  <TouchableOpacity onPress={()=>router.back()} style={styles.backButton} >
+                  <TouchableOpacity onPress={()=>router.push("/Notes")} style={styles.backButton} >
                     <MaterialIcons name="arrow-back" size={32} color="black" />
                   </TouchableOpacity>
                   {/* Header Section */}
-                  <StyledNavHeader title={title.toString()} />
-                  {date != null && date != "" &&  <Text style={styles.date}>Date: {new Date(parseInt(date)).toLocaleDateString()}</Text>}
-                  <TextInput style={styles.note} multiline={true} onChangeText={(value)=>updateNote(value)}>{content}</TextInput>
+                  <StyledNavHeader title={title} />
+                  <Text style={styles.date}>Crop: {cropType}</Text>
+                  {date != null && date != "" &&  <Text style={styles.date}>Date: {new Date(date).toLocaleDateString()}</Text>}
+                  <Text style={styles.note}>{params.content}</Text>
                 </View> 
         </StyledTabContainer>
     </SafeAreaView>

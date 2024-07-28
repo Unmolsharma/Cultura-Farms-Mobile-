@@ -171,7 +171,7 @@ export const useNoteData = (notesId: string): NoteData | null => {
 
 export const useNotesData = () => {
   const { authState } = useAuth();
-  const [notes, setNotes] = useState<[NoteData] | null>(null);
+  const [notes, setNotes] = useState<NoteData[]>([]);
 
   useEffect(() => {
     fetchData(authState?.token || "")("/notes", (res: any) =>
@@ -179,7 +179,7 @@ export const useNotesData = () => {
     );
   }, [authState]);
 
-  return {notes};
+  return notes;
 };
 
 export const deleteNote = (notesId: string, token: string) => {
