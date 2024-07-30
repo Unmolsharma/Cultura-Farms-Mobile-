@@ -1,4 +1,4 @@
-import { StyleSheet, Pressable, Platform, TextInput } from "react-native";
+import { StyleSheet, Pressable, Platform, TextInput, Touchable } from "react-native";
 import RNPickerSelect from "react-native-picker-select";
 import * as Colors from "@/constants/Colors";
 import DateTimePicker, {
@@ -10,6 +10,7 @@ import StyledInput from "../../components/Styled/StyledInput";
 import StyledButton from "../../components/Styled/StyledButton";
 import { addFinance } from "../../components/UserContext";
 import { useAuth } from "../../components/AuthContext";
+import { TouchableOpacity } from "react-native-gesture-handler";
 
 function formatTimestampToDateString(timestamp: number): string {
   const date = new Date(timestamp);
@@ -26,14 +27,20 @@ export default function ModalScreen() {
   const [address, setAddress] = useState<string>("");
   const [plantingDate, setPlantingDate] = useState<any>("");
   const [name, setName] = useState<string>('');
-  const [expenseType, setExpenseType] = useState<string>('expense');
-  const [amount, setAmount] = useState<number>(0)
-  const [date, setDate] = useState<any>(new Date())
+  const [financeType, setFinanceType] = useState<string>('expense');
+  const [category, setCategory] = useState<string>('');
+  const [amount, setAmount] = useState<number>(0);
+  const [date, setDate] = useState<any>(new Date());
   const [showPicker, setShowPicker] = useState<any>(false);
-  const [expenseDate, setExpenseDate] = useState<any>('')
+  const [financeDate, setFinanceDate] = useState<any>('');
 
   const toggleDatePicker = () => {
     setShowPicker(!showPicker);
+  }
+
+  const confirmIOSDate = () => {
+    setFinanceDate(date.toDateString());
+    toggleDatePicker();
   }
 
   const onPickerChange = ({ type }, selectedDate) => {
@@ -42,7 +49,7 @@ export default function ModalScreen() {
       setDate(currentDate);
       if (Platform.OS == 'android') {
         toggleDatePicker();
-        setExpenseDate(currentDate.toDateString())
+        setFinanceDate(currentDate.toDateString())
       }
 
     } else {
@@ -63,10 +70,34 @@ export default function ModalScreen() {
         <DateTimePicker 
         mode="date"
         display="spinner"
-         value={date}
-         onChange={onPickerChange}
+        value={date}
+        onChange={onPickerChange}
+        minimumDate={new Date('2010-01-01')}
         />
       )}
+
+      {showPicker && Platform.OS === "ios" && 
+        <View
+        style={{ flexDirection: 'row', justifyContent: "space-around"}}
+      >
+        <TouchableOpacity
+        onPress={toggleDatePicker}
+        style={styles.iosButton}>
+          <Text
+          style={styles.iosButtonText}>
+            Cancel</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+        onPress={confirmIOSDate}
+        style={styles.iosButton}>
+          <Text
+          style={styles.iosButtonText}>
+            Confirm</Text>
+        </TouchableOpacity>
+      </View>
+      }
+     
 
       {!showPicker && (
           <Pressable
@@ -75,10 +106,11 @@ export default function ModalScreen() {
         >
           <TextInput
           style={styles.dateInput}
-          value={expenseDate}
+          value={financeDate}
           placeholder='August 23, 2024'
-          onChangeText={setExpenseDate}
+          onChangeText={setFinanceDate}
           editable={false}
+          onPressIn={toggleDatePicker}
           />
         </Pressable>
       )}
@@ -88,15 +120,34 @@ export default function ModalScreen() {
         placeholder="Entry Name"
         onChangeText={setName}
       />
+
       <RNPickerSelect
-        value={expenseType}
+        value={financeType}
         placeholder={{}}
         items={[
           { label: "Expense", value: "expense"},
           { label: "Revenue", value: "revenue" },
         ]}
-        onValueChange={(val) => setExpenseType(val)}
+        onValueChange={(val) => setFinanceType(val)}
       />
+
+      <RNPickerSelect
+        value={category}
+        placeholder={{}}
+        items={[
+          { label: "Fertilizer", value: "fertilizer" },
+          { label: "Fuel", value: "fuel"},
+          { label: "Labor", value: "labor" },
+          { label: "Livestock", value: "livestock" },
+          { label: "Machinery", value: "machinery"},
+          { label: "Produce", value: "produce" },
+          { label: "Rent", value: "rent"},
+          { label: "Utilities", value: "utilities" },
+          { label: "Other", value: 'other'},
+        ]}
+        onValueChange={(val) => setCategory(val)}
+      />
+
       <StyledInput
         value={amount}
         placeholder="$ Amount"
@@ -108,9 +159,9 @@ export default function ModalScreen() {
         onPress={() =>
           addFinance(
             name,
-            expenseType,
+            financeType,
             amount,
-            expenseDate,
+            financeDate,
             authState?.token || ""
           )
         }
@@ -124,6 +175,15 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+  },
+  iosButton: {
+    paddingHorizontal: 20,
+
+  },
+  iosButtonText: {
+    fontSize: 14, 
+    fontWeight: 500, 
+    color: 'black',
   },
   title: {
     fontSize: 20,
