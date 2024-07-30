@@ -6,6 +6,8 @@ import Monthly from "./Monthly";
 import { data } from "./TestAnalyticsData";
 import StyledNavHeader from "../Styled/StyledNavHeader";
 import StyledTabContainer from "../Styled/StyledTabContainer";
+import { ScrollView } from "react-native";
+
 
 export default function Home() {
   const curDate = new Date();
@@ -20,20 +22,25 @@ export default function Home() {
   }
 
   return (
-    <StyledTabContainer>
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
-          {/* Header Section */}
-          <StyledNavHeader title="Analytics" />
+        <StyledTabContainer>
+          <ScrollView>  
+            <View style={styles.container}>
+            {/* Header Section */}
+            <StyledNavHeader title="Analytics" />
 
-          <View style={styles.headerContainer}></View>
+            <View style={styles.headerContainer}></View>
 
-          {/* Content Section */}
-          {page === "Analysis" && <Analysis setPage={changePage} data={data} curDate={date} />}
-          {page === "Monthly" && <Monthly setPage={setPage} data={data} curDate={date} />}
-        </View>
+            {/* Content Section */}
+            
+              {page === "Analysis" && <Analysis setPage={changePage} data={data} curDate={date} />}
+              {page === "Monthly" && <Monthly setPage={setPage} data={data} curDate={date} />} 
+            
+          
+              </View>
+          </ScrollView>
+        </StyledTabContainer>
       </SafeAreaView>
-    </StyledTabContainer>
   );
 }
 
