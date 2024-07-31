@@ -137,13 +137,17 @@ export default function ModalScreen() {
         value={category}
         placeholder={{}}
         items={[
+          { label: "Feed", value: 'feed' },
           { label: "Fertilizer", value: "fertilizer" },
           { label: "Fuel", value: "fuel"},
+          { label: "Herbicide", value: 'herbicide'},
           { label: "Labor", value: "labor" },
           { label: "Livestock", value: "livestock" },
           { label: "Machinery", value: "machinery"},
+          { label: "Pesticide", value: "pesticide"},
           { label: "Produce", value: "produce" },
           { label: "Rent", value: "rent"},
+          { label: "Seeds", value: 'seeds'},
           { label: "Utilities", value: "utilities" },
           { label: "Other", value: 'other'},
         ]}
