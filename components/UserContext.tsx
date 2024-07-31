@@ -124,6 +124,16 @@ interface ProductTrend {
   count: number;
 }
 
+interface FinancePoint { 
+  _id: string; 
+  userId: string,
+  financeDate: string, 
+  name: string, 
+  financeType: string, 
+  category: string,
+  amount: number, 
+}
+
 const fetchData = (token: string) => (route: string, onComplete: Function) => {
   return axios
     .get(API_URL + route, {
@@ -266,7 +276,7 @@ export const addCrop = (
 ) => {
   axios
     .post(
-      API_URL + `/crops/add`,
+      API_URL + `/Finances/add`,
       { cropType, address, plantedDate },
       {
         headers: {
@@ -313,6 +323,42 @@ export const useProductTrends = (): ProductTrend[] | null => {
   }, [authState?.token]);
 
   return productTrends;
+};
+
+export const addFinancePoint = (
+  financeDate: string,
+  name: string,
+  financeType: string,
+  category: string,
+  amount: number, 
+  token: string,
+) => {
+  axios
+    .post(
+      API_URL + `/Finances/add`,
+      {
+        financeDate,
+        name, 
+        financeType,
+        category, 
+        amount,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+    .then((res) => {
+      router.back();
+      if (financeType === 'revenue') {
+        Alert.alert("Revenue added!");
+      } else {
+        Alert.alert("Expense added!");
+      }
+    })
+    .catch((e) => Alert.alert("Unable to add Revenue/Expense"));
+  // TODO: refetch on add
 };
 
 export const useWeatherData = () => {

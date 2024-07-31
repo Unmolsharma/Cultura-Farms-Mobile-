@@ -9,12 +9,21 @@ import { Event } from '@react-native-community/datetimepicker';
 import { useState } from "react";
 import StyledInput from "../../components/Styled/StyledInput";
 import StyledButton from "../../components/Styled/StyledButton";
-import { addFinance } from "../../components/UserContext";
+import { addFinancePoint } from "../../components/UserContext";
 import { useAuth } from "../../components/AuthContext";
 import { TouchableOpacity } from "react-native-gesture-handler";
 
 function formatTimestampToDateString(timestamp: number): string {
   const date = new Date(timestamp);
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+}
+
+function displayDateToStoreDate(dateString: string): string {
+  const date = new Date(dateString);
   return date.toLocaleDateString("en-US", {
     year: "numeric",
     month: "2-digit",
@@ -163,11 +172,12 @@ export default function ModalScreen() {
         title="Submit"
         style={styles.lightGreen}
         onPress={() =>
-          addFinance(
+          addFinancePoint(
+            displayDateToStoreDate(financeDate),
             name,
             financeType,
+            category,
             amount,
-            financeDate,
             authState?.token || ""
           )
         }
