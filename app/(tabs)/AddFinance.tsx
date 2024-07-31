@@ -5,6 +5,7 @@ import DateTimePicker, {
   DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
 import { Text, View } from "../../components/Themed";
+import { Event } from '@react-native-community/datetimepicker';
 import { useState } from "react";
 import StyledInput from "../../components/Styled/StyledInput";
 import StyledButton from "../../components/Styled/StyledButton";
@@ -24,8 +25,6 @@ function formatTimestampToDateString(timestamp: number): string {
 export default function ModalScreen() {
   const { authState } = useAuth();
   // could possibly put ENUM here
-  const [address, setAddress] = useState<string>("");
-  const [plantingDate, setPlantingDate] = useState<any>("");
   const [name, setName] = useState<string>('');
   const [financeType, setFinanceType] = useState<string>('expense');
   const [category, setCategory] = useState<string>('');
@@ -43,8 +42,11 @@ export default function ModalScreen() {
     toggleDatePicker();
   }
 
-  const onPickerChange = ({ type }, selectedDate) => {
-    if (type == "set") {
+
+  const onPickerChange = (event: DateTimePickerEvent, selectedDate?: Date | undefined): void => {
+
+    const { type } = event;
+    if (type == "set" && selectedDate) {
       const currentDate = selectedDate; 
       setDate(currentDate);
       if (Platform.OS == 'android') {
