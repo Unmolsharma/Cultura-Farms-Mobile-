@@ -9,13 +9,15 @@ interface WeatherIconProps {
 }
 
 const WeatherIcon: React.FC<WeatherIconProps> = ({ iconName, width = 50, height = 50 }) => {
+  // Check if the icon exists in the icons object
   const IconComponent = icons[iconName as keyof typeof icons];
   if (!IconComponent) {
     console.error(`Icon not found: ${iconName}`);
     return null;
   }
+  // Return the icon component with the specified width and height
   return <IconComponent width={width} height={height} style={styles.icon} />;
-};
+}
 
 const styles = StyleSheet.create({
   icon:{

@@ -159,8 +159,8 @@ const convertIconName = (input: string): string => {
   return `${prefix}${body}${suffix}`;
 };
 
-const renderDailyForecast = (hourlyWeather: DailyWeather[]) => {
-  return hourlyWeather.map((weatherData) => {
+const renderDailyForecast = (dailyWeather: DailyWeather[]) => {
+  return dailyWeather.map((weatherData) => {
       const time = Number(get24HourFormat(weatherData.dt));
       let temp = weatherData.temp.day;
       temp = Math.round(temp) - 273;

@@ -76,12 +76,12 @@ export default function WeatherTab() {
             </Text>
           </TouchableOpacity>
           <Text style={styles.periodText}>|</Text>
-          <TouchableOpacity onPress={() => setPeriod("Weekly")}>
+          <TouchableOpacity onPress={() => setPeriod("Daily")}>
             <Text
               style={[
                 styles.periodText,
                 {
-                  color: period === "Weekly" ? "green" : inverseThemeText.color,
+                  color: period === "Daily" ? "green" : inverseThemeText.color,
                 },
               ]}
             >
