@@ -58,7 +58,7 @@ export default function Weather() {
               console.log(loc);
               setLocation({ city: loc.city, state: loc.state });
             } else {
-              setLocation({ city: "Toronto", state: "Ontario" });
+              setLocation({ city: "London", state: "Ontario" });
             }
           })
           .catch((error) => console.error("Failed to find location:", error));
@@ -72,7 +72,7 @@ export default function Weather() {
 
   return (
     <SafeAreaView style={[styles.safeArea, styles.container]}>
-      <ScrollView style={{ flex: 1 }}>
+      <ScrollView style={{ flex: 1}}>
         <View style={styles.header}>
           <Image
             source={require("../../assets/images/home-logo.png")}
@@ -82,7 +82,7 @@ export default function Weather() {
         <StyledNavHeader title="Weather" />
 
         <View style={styles.navContainer}>
-          <TouchableOpacity onPress={() => setActiveTab("Weather")}>
+          <TouchableOpacity onPress={() => setActiveTab("Weather")} style={styles.center}>
             <Text
               style={[
                 styles.navSelect,
@@ -100,7 +100,7 @@ export default function Weather() {
                 { color: activeTab === "WeatherAlerts" ? "green" : "black" },
               ]}
             >
-              Weather Alerts
+            Alerts
             </Text>
           </TouchableOpacity>
         </View>
@@ -114,6 +114,7 @@ export default function Weather() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
+    backgroundColor: 'white',
   },
   rect: {
     flexDirection: "row",
@@ -169,11 +170,27 @@ const styles = StyleSheet.create({
     color: "white",
     fontWeight: "400",
   },
+  center: {
+    alignItems: 'center',
+    alignSelf: 'center',
+  },
   navContainer: {
     display: "flex",
     flexDirection: "row",
-    alignSelf: "center",
+    alignSelf: 'center',
     marginTop: 20,
+    alignContent: 'space-evenly',
+  },
+  shadow: {
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.18,
+    shadowRadius: 1.0,
+
+    elevation: 1,
   },
   navSpacing: {
     marginHorizontal: 15,

@@ -2,6 +2,7 @@ import { Text, View } from "../Themed";
 import { SafeAreaView } from "react-native-safe-area-context";
 import React from "react";
 import { StyleSheet } from "react-native";
+import WeatherIcon from "./WeatherIcon";
 
 type WeatherForecastContainerProps = {
   time: number;
@@ -16,7 +17,7 @@ export default function WeatherForecastContainer(
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.weatherContainer}>
         <Text style={styles.timeText}>{props.time}</Text>
-        {/* <WeatherIcon iconName={props.icon} width={50} height={50} /> */}
+        <WeatherIcon iconName={props.icon} width={50} height={50} />
         <Text style={styles.timeText}>{props.temp}°C</Text>
       </View>
     </SafeAreaView>

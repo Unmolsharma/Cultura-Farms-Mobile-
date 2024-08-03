@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Text, View, StyleSheet, Image, Button } from "react-native";
+import { Text, View, StyleSheet, Image, Button, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { router } from 'expo-router';
 
 import StyledInfoButton from "../Styled/StyledInfoButton";
 import * as Colors from "../../constants/Colors";
@@ -9,6 +10,7 @@ import StyledButton from "../Styled/StyledButton";
 import StyledDropdown from "../Styled/StyledDropdown";
 import StyledInput from "../Styled/StyledInput";
 import StyledAnalysisGraph from "../Styled/StyledAnalysisGraph";
+import { ScrollView } from "react-native-gesture-handler";
 
 export interface Entry {
   name: string;
@@ -44,36 +46,39 @@ export default function Analysis({ setPage, data, curDate }: { setPage: any, dat
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         <View style={styles.insightsContainer}>
-          <View style={styles.insightsInfoSection}>
-            <Text style={styles.insightsTitleText}>Monthly Insights</Text>
-            <StyledInfoButton title="Expenses" selected={infoType === "expenses"} info={"$" + data[curDate.year][curDate.month].totalexpenses} onPress={() => setInfoType("expenses")} />
-            <StyledInfoButton title="Incomes" selected={infoType === "incomes"} info={"$" + data[curDate.year][curDate.month].totalincome} onPress={() => setInfoType("incomes")} />
-          </View>
-        </View>
-
-        <View style={styles.analysisContainer}>
-          <View style={styles.centeredContainer}>
-            <Text style={styles.analysisTitleText}>Financial Analysis</Text>
-          </View>
-          <View style={styles.analysisInfoSection}>
-            <Text style={styles.analysisInfoText}>Monthly</Text>
-            <View style={styles.analysisGuideSection}>
-              <MaterialCommunityIcons name="circle" size={16} color="#fff" />
-              <Text style={styles.analysisGuideText}>Revenue</Text>
-              <MaterialCommunityIcons name="circle" size={16} color={Colors.yellow} />
-              <Text style={styles.analysisGuideText}>Expenses</Text>
+            <View style={styles.insightsInfoSection}>
+              <Text style={styles.insightsTitleText}>Monthly Insights</Text>
+              <View style={styles.spread}>
+                <StyledInfoButton title="Income" selected={infoType === "incomes"} info={"$" + data[curDate.year][curDate.month].totalincome} onPress={() => setInfoType("incomes")} />
+                <StyledInfoButton title="Expenses" selected={infoType === "expenses"} info={"$" + data[curDate.year][curDate.month].totalexpenses} onPress={() => setInfoType("expenses")} />
+              </View>
             </View>
           </View>
-          {renderAnalysis(data, changePage, curDate)}
-        </View>
-        <View style={styles.inputContainer}>
-          <View style={styles.inputBackground}>
-            <StyledButton title="New Entry" style={{ width: 90, height: 33, padding: 5, borderRadius: 20, }} onPress={() => { }} />
-            <StyledInput placeholder=" Name" style={{ width: 200, borderRadius: 20, }} />
+
+          <View style={styles.analysisContainer}>
+            <View style={styles.centeredContainer}>
+              <Text style={styles.analysisTitleText}>Financial Analysis</Text>
+            </View>
+            <View style={styles.analysisInfoSection}>
+              <Text style={styles.analysisInfoText}>Monthly</Text>
+              <View style={styles.analysisGuideSection}>
+                <MaterialCommunityIcons name="circle" size={16} color="#fff" />
+                <Text style={styles.analysisGuideText}>Revenue</Text>
+                <MaterialCommunityIcons name="circle" size={16} color={Colors.yellow} />
+                <Text style={styles.analysisGuideText}>Expenses</Text>
+              </View>
+            </View>
+            {renderAnalysis(data, changePage, curDate)}
           </View>
-        </View>
-        {entryPage && <View style={styles.inputContainer} />}
-      </View>
+            <View style={styles.inputBackground}>
+              <TouchableOpacity
+                onPress={() => router.push("/AddFinance")}
+                style={styles.addFinancialEntry}
+              >
+                <Text style={[styles.inputText]}>New Entry</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
     </SafeAreaView>
   );
 }
@@ -169,7 +174,7 @@ const gstyles = StyleSheet.create({
     alignContent: "center",
     alignItems: "center",
     width: "100%",
-    height: GRAPH_HEIGHT + 25,
+    height: GRAPH_HEIGHT + 105,
     marginTop: 15,
   },
   indexContainer: {
@@ -269,15 +274,36 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
+  addFinancialEntry: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#1c804d",
+    alignSelf: "center",
+    margin: 'auto',
+    height: 50,
+    minWidth: "60%",
+    borderRadius: 30,
+    textAlign: "center",
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.5,
+    shadowRadius: 10,
+    elevation: 2.5,
+  },
   container: {
     flex: 1,
     backgroundColor: "#fff",
   },
   insightsContainer: {
     backgroundColor: "#fff",
-    height: 250,
+    height: "27%",
     width: "100%",
-    zIndex: 20
+    zIndex: 20,
+    marginTop: -40,
   },
   insightsTitleText: {
     fontSize: 24,
@@ -288,10 +314,10 @@ const styles = StyleSheet.create({
   insightsInfoSection: {},
   analysisContainer: {
     backgroundColor: Colors.lightGreen,
-    height: 275,
     width: "100%",
     padding: 0,
-    zIndex: 10
+    zIndex: 10,
+    marginTop: 0,
   },
   analysisTitleText: {
     fontSize: 24,
@@ -334,21 +360,25 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   inputContainer: {
-    position: "absolute",
     alignItems: "center",
     bottom: 0,
-    height: 100,
+    height: 0,
     width: "100%",
     zIndex: 10,
+    marginTop: 120,
+  },
+  spread: {
+    flexDirection: 'row',
   },
   inputBackground: {
     flexDirection: "column",
     alignContent: "center",
     alignItems: "center",
-    position: "absolute",
+    alignSelf: "center",
+    marginTop: -10,
     bottom: 0,
     backgroundColor: "white",
-    height: 150,
+    height: 100,
     width: "75%",
     zIndex: 10,
     elevation: 10,
