@@ -55,6 +55,8 @@ export default function WeatherTab() {
   const dew_point = weatherData.data.current.dew_point - 273;
   const wind_speed = weatherData.data.current.wind_speed;
   const wind_dir = getWindDirection(weatherData.data.current.wind_deg);
+  const rainToday = weatherData.data.daily[0].rain
+  const rainTomorrow = weatherData.data.daily[1].rain
 
   const hourly_weather = weatherData.data.hourly;
   const daily_weather = weatherData.data.daily;
@@ -184,15 +186,15 @@ export default function WeatherTab() {
             <View style={[styles.body, styles.greenBG]}>
               <View style={styles.greenBG}>
                 <View style={[styles.highlightHorizontal, styles.greenBG]}>
-                  <Text style={[styles.mainText, themeTextStyle]}>X</Text>
+                  <Text style={[styles.mainText, themeTextStyle]}>{rainToday ?? 0}</Text>
                   <Text
                     style={[styles.units, styles.leftMargin, themeTextStyle]}
                   >
                     mm
                   </Text>
                 </View>
-                <Text style={styles.subMainText}>Last Hour</Text>
-                <Text style={styles.subheading}>Next 24: X mm</Text>
+                <Text style={styles.subMainText}>Today</Text>
+                <Text style={styles.subheading}>Next 24: {rainTomorrow ?? 0} mm</Text>
               </View>
             </View>
           </View>

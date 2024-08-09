@@ -90,17 +90,13 @@ type Direction =
   | 'S' | 'SSW' | 'SW' | 'WSW'
   | 'W' | 'WNW' | 'NW' | 'NNW'
 
-async function getWeatherIcon(iconString: string): Promise<WeatherIcon | null> {
-  if (LongWeatherIconCategoryArray.includes(iconString)) {
-    const weatherString = '../../assets/images/openWeatherIcon/' + iconString + '.svg';
-    return { weatherString }
-  } else {
-    console.error('Icon type does not exist');
-    return null;
-  }
-}
+  const get12HourFormat = (unixTimestamp: number): number => {
+    const date = new Date(unixTimestamp * 1000);
+    let hours = date.getUTCHours();
+    hours = hours % 12;
+    return hours ? hours : 12; // the hour '0' should be '12'
+  };
 
-export { getWeatherIcon };
 
 export const getWindDirection = (degrees: string): Direction | null => {
   const degree = parseFloat(degrees);
@@ -143,48 +139,30 @@ const get24HourFormat = (unixTimestamp: number): string => {
 
 export { get24HourFormat }
 
-const convertIconName = (input: string): string => {
-  if (input.length < 2) {
-      throw new Error("Input must be at least 2 characters long");
-  }
-  
-  const prefix = "Icon";
-  const suffix = input.slice(-1) === 'd' ? 'day' : input.slice(-1) === 'n' ? 'night' : '';
-  
-  if (!suffix) {
-      throw new Error("Input must end with 'd' or 'n'");
-  }
-  
-  const body = input.slice(0, -1);
-  return `${prefix}${body}${suffix}`;
-};
-
 const renderDailyForecast = (dailyWeather: DailyWeather[]) => {
   return dailyWeather.map((weatherData) => {
-      const time = Number(get24HourFormat(weatherData.dt));
-      let temp = weatherData.temp.day;
-      temp = Math.round(temp) - 273;
-
-      const icon = convertIconName(weatherData.weather[0].icon);
+      const date = new Date(weatherData.dt * 1000);
+      const day = date.getDate();
+      const tempCelsius = Math.round(weatherData.temp.day - 273.15); // Convert from Kelvin to Celsius
+      const icon = weatherData.weather[0].icon;
 
       return (
           <WeatherForecastContainer
               key={weatherData.dt}
-              time={time}
+              time={day}
               icon={icon}
-              temp={temp}
+              temp={tempCelsius}
           />
       );
   });
 };
-
 const renderHourlyForecast = (hourlyWeather: HourlyForecast[]) => {
   return hourlyWeather.map((weatherData) => {
-      const time = Number(get24HourFormat(weatherData.dt));
+      const time = Number((get12HourFormat(weatherData.dt)));
       let temp = weatherData.temp;
-      temp = Math.round(temp) - 273;
+      temp = Math.round(temp - 273);
       
-      const icon = convertIconName(weatherData.weather[0].icon);
+      const icon = weatherData.weather[0].icon;
 
       return (
           <WeatherForecastContainer
@@ -199,6 +177,7 @@ const renderHourlyForecast = (hourlyWeather: HourlyForecast[]) => {
 
 
 export {renderDailyForecast, renderHourlyForecast}
+
 
 const formatDateString = (dateString: string | undefined): string => {
   if (!dateString) {
