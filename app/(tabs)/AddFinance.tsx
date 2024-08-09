@@ -37,14 +37,14 @@ export default function ModalScreen() {
   const [amount, setAmount] = useState<string>('');
   const [date, setDate] = useState<any>(new Date());
   const [showPicker, setShowPicker] = useState<any>(false);
-  const [financeDate, setFinanceDate] = useState<any>("");
+  const [financeDate, setFinanceDate] = useState<any>(""); // date string
 
   const toggleDatePicker = () => {
     setShowPicker(!showPicker);
   };
 
   const confirmIOSDate = () => {
-    setFinanceDate(formatTimestampToDateString(date.getTime()));
+    setFinanceDate(date.getTime());
     toggleDatePicker();
   };
 
@@ -55,7 +55,7 @@ export default function ModalScreen() {
       setDate(currentDate);
       if (Platform.OS === "android") {
         toggleDatePicker();
-        setFinanceDate(formatTimestampToDateString(currentDate.getTime()));
+        setFinanceDate(currentDate.toDateString());
       }
     } else {
       toggleDatePicker();
@@ -156,7 +156,7 @@ export default function ModalScreen() {
             style={styles.submitButton}
             onPress={() =>
               addFinancePoint(
-                displayDateToStoreDate(financeDate),
+                formatTimestampToDateString(financeDate),
                 name,
                 financeType,
                 category,

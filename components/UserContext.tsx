@@ -246,7 +246,7 @@ export const useHomeData = () => {
       setCrops(res || [])
     );
     fetchData(authState?.token || "")(
-      "/finances/getMonthlyExpenses",
+      "/Finances/getMonthlyExpenses",
       setMonthlyTrendData
     );
   }, [authState]);
@@ -335,7 +335,7 @@ export const addFinancePoint = (
 ) => {
   axios
     .post(
-      API_URL + `/Finances/add`,
+      API_URL + `/finances/addFinancePoint`,
       {
         financeDate,
         name, 
@@ -350,6 +350,8 @@ export const addFinancePoint = (
       }
     )
     .then((res) => {
+      console.log(res);
+      Alert.alert(`${res}`)
       router.back();
       if (financeType === 'revenue') {
         Alert.alert("Revenue added!");
@@ -357,7 +359,18 @@ export const addFinancePoint = (
         Alert.alert("Expense added!");
       }
     })
-    .catch((e) => Alert.alert("Unable to add Revenue/Expense"));
+    .catch((e) => {
+      if (e.response) {
+        // Server responded with a status other than 200 range
+        Alert.alert(`Error: ${e.response.data.message || e.response.statusText}`);
+      } else if (e.request) {
+        // Request was made but no response received
+        Alert.alert("Error: No response received from server.");
+      } else {
+        // Something else happened while setting up the request
+        console.log(e)
+      }
+    });
   // TODO: refetch on add
 };
 

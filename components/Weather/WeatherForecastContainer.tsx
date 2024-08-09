@@ -64,7 +64,7 @@ export default function WeatherForecastContainer(
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.weatherContainer}>
+      <View style={[styles.weatherContainer, styles.shadow]}>
         <Text style={styles.timeText}>{props.time}</Text>
         <SvgIcon xml={SvgIcon} width="50" height="50" fill="white" />
         <Text style={styles.timeText}>{props.temp}°C</Text>
@@ -89,6 +89,13 @@ const styles = StyleSheet.create({
     marginVertical: 25,
     marginHorizontal: 15,
     paddingHorizontal: 10,
+  },
+  shadow: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 5,
+    elevation: 3,
   },
   timeText: {
     fontSize: 24,

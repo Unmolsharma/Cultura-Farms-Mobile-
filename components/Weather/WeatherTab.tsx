@@ -113,11 +113,11 @@ export default function WeatherTab() {
                 size={25}
                 style={styles.margins}
               />
-              <Text style={[styles.title, themeTextStyle]}>UV Index</Text>
+              <Text style={[styles.title]}>UV INDEX</Text>
             </View>
             <View style={[styles.body, styles.greenBG]}>
               <Text style={styles.mainText}>{uvi}</Text>
-              <Text style={styles.subheading}>{uvCat}</Text>
+              <Text style={[styles.subheading, styles.grey]}>{uvCat}</Text>
             </View>
           </View>
           <View
@@ -134,11 +134,11 @@ export default function WeatherTab() {
                 size={25}
                 style={styles.margins}
               />
-              <Text style={[styles.title, themeTextStyle]}>Humidity</Text>
+              <Text style={[styles.title]}>HUMIDITY</Text>
             </View>
             <View style={[styles.body, styles.greenBG]}>
-              <Text style={styles.mainText}>{humidity}%</Text>
-              <Text style={styles.subheading}>
+              <Text style={[styles.mainText]}>{humidity}%</Text>
+              <Text style={[styles.subheading, styles.grey]}>
                 Dew Point: {dew_point.toFixed(1)}°C
               </Text>
             </View>
@@ -159,7 +159,7 @@ export default function WeatherTab() {
                 size={25}
                 style={styles.margins}
               />
-              <Text style={[styles.title, themeTextStyle]}>Wind</Text>
+              <Text style={[styles.title]}>WIND</Text>
             </View>
             <View style={styles.body}>
               <View style={[styles.highlight, styles.greenBG]}>
@@ -181,7 +181,7 @@ export default function WeatherTab() {
                 size={25}
                 style={styles.margins}
               />
-              <Text style={[styles.title, themeTextStyle]}>Rainfall</Text>
+              <Text style={[styles.title]}>RAINFALL</Text>
             </View>
             <View style={[styles.body, styles.greenBG]}>
               <View style={styles.greenBG}>
@@ -194,7 +194,7 @@ export default function WeatherTab() {
                   </Text>
                 </View>
                 <Text style={styles.subMainText}>Today</Text>
-                <Text style={styles.subheading}>Next 24: {rainTomorrow ?? 0} mm</Text>
+                <Text style={[styles.subheading, styles.grey]}>Next 24: {rainTomorrow ?? 0} mm</Text>
               </View>
             </View>
           </View>
@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   heading: {
-    marginBottom: 15,
+    marginBottom: 10,
     fontSize: 25,
     fontWeight: "bold",
     color: "#F7F7F7",
@@ -248,6 +248,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#B1C2B9",
     borderRadius: 20,
     overflow: "hidden",
+  },
+  grey: {
+    color: "#B1C2B9",
   },
   greenBG: {
     backgroundColor: "#1c804d",
@@ -292,8 +295,9 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   title: {
-    fontSize: 24,
-  },
+    fontSize: 20,
+    color: '#B1C2B9'
+    },
   units: {
     marginTop: -5,
     fontSize: 16,
@@ -311,6 +315,7 @@ const styles = StyleSheet.create({
     color: "#F7F7F7",
     fontWeight: "300",
     textAlign: "center",
+    marginTop: -7,
   },
   subMainText: {
     fontSize: 20,
