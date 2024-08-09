@@ -160,7 +160,7 @@ const renderHourlyForecast = (hourlyWeather: HourlyForecast[]) => {
   return hourlyWeather.map((weatherData) => {
       const time = Number((get12HourFormat(weatherData.dt)));
       let temp = weatherData.temp;
-      temp = Math.round(temp) - 273;
+      temp = Math.round(temp - 273);
       
       const icon = weatherData.weather[0].icon;
 
@@ -177,6 +177,7 @@ const renderHourlyForecast = (hourlyWeather: HourlyForecast[]) => {
 
 
 export {renderDailyForecast, renderHourlyForecast}
+
 
 const formatDateString = (dateString: string | undefined): string => {
   if (!dateString) {
