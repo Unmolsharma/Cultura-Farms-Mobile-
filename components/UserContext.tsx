@@ -276,7 +276,7 @@ export const addCrop = (
 ) => {
   axios
     .post(
-      API_URL + `/Finances/add`,
+      API_URL + `/crops/add`,
       { cropType, address, plantedDate },
       {
         headers: {
