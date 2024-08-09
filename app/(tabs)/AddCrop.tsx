@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   iosButton: {
     paddingHorizontal: 20,
     paddingVertical: 10,
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.darkGreen,
     borderRadius: 10,
   },
   iosButtonText: {
@@ -202,7 +202,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   submitButton: {
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.darkGreen,
   },
 });
 
