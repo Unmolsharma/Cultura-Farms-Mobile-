@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { Text, View, StyleSheet, Image, Button, TouchableOpacity } from "react-native";
+import { Text, View, StyleSheet, Image, Button, TouchableOpacity, TouchableWithoutFeedback, GestureResponderEvent } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from 'expo-router';
+import { PieChart } from 'react-native-gifted-charts';
 
 import StyledInfoButton from "../Styled/StyledInfoButton";
 import * as Colors from "../../constants/Colors";
@@ -10,7 +11,9 @@ import StyledButton from "../Styled/StyledButton";
 import StyledDropdown from "../Styled/StyledDropdown";
 import StyledInput from "../Styled/StyledInput";
 import StyledAnalysisGraph from "../Styled/StyledAnalysisGraph";
+import StyledTooltip from "../Styled/StyledTooltip";
 import { ScrollView } from "react-native-gesture-handler";
+import { Gesture } from "react-native-gesture-handler/lib/typescript/handlers/gestures/gesture";
 
 export interface Entry {
   name: string;
@@ -19,10 +22,30 @@ export interface Entry {
   date: string;
 }
 
+type SliceData = {
+  value: number;
+  color: string;
+  label: string;
+  empiricalValue: number;
+};
+
+const dummyPie: SliceData[] = [
+  { value: 50, color: '#F44336', label: 'Seeds', empiricalValue: 567 },
+  { value: 30, color: '#2196F3', label: 'Fruits', empiricalValue: 340 },
+  { value: 20, color: '#FFEB3B', label: 'Vegetables', empiricalValue: 200 },
+];
+
 export default function Analysis({ setPage, data, curDate }: { setPage: any, data: any, curDate: any }) {
 
   const [infoType, setInfoType] = useState("incomes");
   const [entryPage, setEntryPage] = useState(false);
+
+  // handling states for pop-ups on pieChart
+  const [selectedSlice, setSelectedSlice] = useState<SliceData | null>(null);
+
+  const handleSlicePress = (slice: SliceData) => {
+    setSelectedSlice(slice);
+  };
 
   const [entryInfo, setEntryInfo] = useState<Entry>({
     name: "",
@@ -33,6 +56,10 @@ export default function Analysis({ setPage, data, curDate }: { setPage: any, dat
 
   const changePage = (date: any) => {
     setPage("Monthly", date);
+  }
+
+  interface LabelItem {
+    text: string;
   }
 
   const DATA = Array.from({ length: 31 }, (_, i) => ({
@@ -48,9 +75,33 @@ export default function Analysis({ setPage, data, curDate }: { setPage: any, dat
         <View style={styles.insightsContainer}>
             <View style={styles.insightsInfoSection}>
               <Text style={styles.insightsTitleText}>Monthly Insights</Text>
-              <View style={styles.spread}>
-                <StyledInfoButton title="Income" selected={infoType === "incomes"} info={"$" + data[curDate.year][curDate.month].totalincome} onPress={() => setInfoType("incomes")} />
-                <StyledInfoButton title="Expenses" selected={infoType === "expenses"} info={"$" + data[curDate.year][curDate.month].totalexpenses} onPress={() => setInfoType("expenses")} />
+              <View>
+                <View style={styles.spread}>
+                <View>
+                  <StyledInfoButton title="Total Income" selected={infoType === "incomes"} info={"$" + data[curDate.year][curDate.month].totalincome} onPress={() => setInfoType("incomes")} />
+                  <StyledInfoButton title="Total Expenditure" selected={infoType === "expenses"} info={"$" + data[curDate.year][curDate.month].totalexpenses} onPress={() => setInfoType("expenses")} />
+                </View>
+                <View style={styles.pie}>
+                  <PieChart 
+                    data={dummyPie}
+                    onPress={(item: any, index: number) => {
+                      handleSlicePress(dummyPie[index]);
+                    }}
+                    radius={60}
+                    strokeWidth={1}
+                    strokeColor={Colors.lightGreen}
+                    backgroundColor="transparent"
+                  />
+                  {selectedSlice && (
+                    <StyledTooltip
+                      label={selectedSlice.label}
+                      percentage={((selectedSlice.value / dummyPie.reduce((acc, slice) => acc + slice.value, 0)) * 100).toFixed(1)}
+                      empiricalValue={selectedSlice.empiricalValue}
+                      color={selectedSlice.color}
+                    />
+                  )}
+                </View>
+                </View>
               </View>
             </View>
           </View>
@@ -369,6 +420,7 @@ const styles = StyleSheet.create({
   },
   spread: {
     flexDirection: 'row',
+    marginBottom: 270,
   },
   inputBackground: {
     flexDirection: "column",
@@ -396,5 +448,17 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 16,
     fontWeight: "bold",
+  },
+  textStyle: {
+    color: 'black',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  pie: {
+    flex: 1, 
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
