@@ -18,6 +18,7 @@ import {
   MaterialCommunityIcons,
   MaterialIcons,
 } from "@expo/vector-icons";
+import { sortTrendsByAmount } from "../functions/analyticsFunctions";
 import { SafeAreaView } from "react-native-safe-area-context";
 import StyledAnalysisGraph from "../Styled/StyledAnalysisGraph";
 
@@ -29,6 +30,7 @@ export default function Home() {
   const { crops, user } = useHomeData();
   const weather = useWeatherData();
   const productTrends = useProductTrends();
+  const sortedTrends = sortTrendsByAmount(productTrends);
   const displayedCrops = crops?.slice(0, 2); // take first two crops to display
   const { weatherData } = useWeatherData();
   const { expense, income } = useFinancialData();
@@ -89,8 +91,8 @@ export default function Home() {
           {/* Latest Product Trends */}
           <View style={styles.productTrendSection}>
             <Text style={styles.productTrendTitle}>Latest Product Trends</Text>
-            {productTrends && productTrends.length > 0 ? (
-              productTrends.map((trend, index) => (
+            {sortedTrends && sortedTrends.length > 0 ? (
+              sortedTrends.map((trend, index) => (
                 <StyledProductTrendsComponent
                   key={index}
                   // Replace icon with the correct icon for each product trend category

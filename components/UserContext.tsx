@@ -246,13 +246,64 @@ export const useHomeData = () => {
       setCrops(res || [])
     );
     fetchData(authState?.token || "")(
-      "/Finances/getMonthlyExpenses",
+      "/Finances/getMonthlyTrends", // changed from getMonthlyExpenses -- should bring in both expenses and revenue, need to specify type
       setMonthlyTrendData
     );
   }, [authState]);
 
   return { user, crops, monthlyTrendData };
 };
+
+// monthlyTrendDate Object looks like this: 
+// {
+//   "totalMonthlyExpenses": 2500,
+//   "totalMonthlyRevenues": 3000,
+//   "expenseCategories": [
+//     {
+//       "category": "Groceries",
+//       "total": 600,
+//       "percentage": "24.00"
+//     },
+//     {
+//       "category": "Rent",
+//       "total": 1000,
+//       "percentage": "40.00"
+//     },
+//     {
+//       "category": "Utilities",
+//       "total": 300,
+//       "percentage": "12.00"
+//     },
+//     {
+//       "category": "Entertainment",
+//       "total": 400,
+//       "percentage": "16.00"
+//     },
+//     {
+//       "category": "Transportation",
+//       "total": 200,
+//       "percentage": "8.00"
+//     }
+//   ],
+//   "revenueCategories": [
+//     {
+//       "category": "Salary",
+//       "total": 2500,
+//       "percentage": "83.33"
+//     },
+//     {
+//       "category": "Freelance",
+//       "total": 400,
+//       "percentage": "13.33"
+//     },
+//     {
+//       "category": "Interest",
+//       "total": 100,
+//       "percentage": "3.33"
+//     }
+//   ]
+// }
+
 
 export const deleteCrop = (cropId: string, token: string) => {
   axios

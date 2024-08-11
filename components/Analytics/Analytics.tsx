@@ -1,21 +1,41 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { Text, View, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Analysis from "./Analysis";
 import Monthly from "./Monthly";
+import { useHomeData } from "../UserContext";
 import { data } from "./TestAnalyticsData";
 import StyledNavHeader from "../Styled/StyledNavHeader";
 import StyledTabContainer from "../Styled/StyledTabContainer";
 import { ScrollView } from "react-native";
+import { NavigationProp, ParamListBase } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 
 export default function Home() {
   const curDate = new Date();
-
   const [page, setPage] = useState("Analysis");
   const [infoType, setInfoType] = useState("incomes");
+  const { user, crops, monthlyTrendData } = useHomeData();
+  const [monthlyTrendState, setMonthlyTrendState] = useState(monthlyTrendData)
   const [date, setDate] = useState({ year: curDate.getFullYear(), month: curDate.getMonth() });
 
+  const fetchUpdatedData = useCallback(async () => {
+    const {user, crops, monthlyTrendData} = await useHomeData();
+    setMonthlyTrendState(monthlyTrendData)
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchUpdatedData();
+
+      return () => {
+        // This runs when the screen goes out of focus
+        fetchUpdatedData();
+      };
+    }, [fetchUpdatedData])
+  );
+  
   function changePage(page: any, date: any) {
     setDate(date);
     setPage(page);
@@ -33,7 +53,7 @@ export default function Home() {
 
             {/* Content Section */}
             
-              {page === "Analysis" && <Analysis setPage={changePage} data={data} curDate={date} />}
+              {page === "Analysis" && <Analysis setPage={changePage} data={data} monthlyData={monthlyTrendData} curDate={date} />}
               {page === "Monthly" && <Monthly setPage={setPage} data={data} curDate={date} />} 
             
           
