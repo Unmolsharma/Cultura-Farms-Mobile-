@@ -7,6 +7,7 @@ import {
   Appearance,
   useColorScheme,
 } from "react-native";
+import * as Colors from "@/constants/Colors";
 import { useRouter } from "expo-router";
 import { Text, View } from "../../../components/Themed";
 import { useLocalSearchParams, useNavigation } from "expo-router";
@@ -67,17 +68,24 @@ export default function Market() {
               No growth stage reached yet
             </Text>
           )}
-          <View style={styles.stageWrapper}>
-            <Text style={[styles.growthInfo, themeTextStyle]}>
-              Relative Mat • {data?.relativeMaturity} |{" "}
-            </Text>
-            <Text style={[styles.growthInfo, themeTextStyle]}>
-              Days to Mat • {data?.daysToMaturity}
-            </Text>
-          </View>
-          <Text style={[styles.growthInfo, themeTextStyle]}>
-            Growing Degree Days • {data?.growingDegreeDays}
-          </Text>
+           <View>
+            <View style={styles.infoContainer}>
+              <Text style={[styles.infoText]}>Growing Degree Days</Text>
+              <Text style={[styles.infoHighlight]}>{data?.growingDegreeDays}</Text>
+            </View>
+            <View style={styles.infoContainer}>
+              <Text style={[styles.infoText]}>Days to Maturity</Text>
+              <Text style={[styles.infoHighlight]}>{data?.daysToMaturity}</Text>
+            </View>
+            <View style={styles.infoContainer}>
+              <Text style={[styles.infoText]}>Relative Maturity</Text>
+              <Text style={[styles.infoHighlight]}>{data?.relativeMaturity}</Text>
+            </View>
+           </View>
+          
+
+
+
           <StyledButton
             style={styles.delete}
             title="Delete Crop"
@@ -121,7 +129,8 @@ const styles = StyleSheet.create({
   },
   delete: {
     marginTop: 20,
-    backgroundColor: "#1c804d",
+    backgroundColor: "#f57884",
+    marginBottom: 30,
   },
   heading: {
     marginBottom: 3,
@@ -155,6 +164,24 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginTop: 15,
+  },
+  infoContainer: {
+    marginTop: 20, 
+    backgroundColor: Colors.lightGreen,
+    borderRadius: 20, 
+    color: 'white',
+    minHeight: 60, 
+    alignItems: 'center',
+  },
+  infoText: {
+    color: 'white',
+    marginTop: 5,
+  },
+  infoHighlight: {
+    color: 'white',
+    fontSize: 28, 
+    fontWeight: '300',
+    marginBottom: 5,
   },
   lightThemeText: {
     color: "black",

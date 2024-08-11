@@ -143,7 +143,7 @@ const renderDailyForecast = (dailyWeather: DailyWeather[]) => {
   return dailyWeather.map((weatherData) => {
       const date = new Date(weatherData.dt * 1000);
       const day = date.getDate();
-      const tempCelsius = Math.round(weatherData.temp.day - 273.15); // Convert from Kelvin to Celsius
+      const tempCelsius = Math.round(weatherData.temp.max - 273.15); // Convert from Kelvin to Celsius
       const icon = weatherData.weather[0].icon;
 
       return (

@@ -10,6 +10,7 @@ export const paleGreen = "#84a98c";
 export const lightGray = "#C1C1C1";
 export const darkGray = "#777777";
 const black = "#000000";
+export const linearGradientBG = 'linear-gradient(90deg, rgba(201,234,206,1) 0%, rgba(28,128,77,1) 33%)';
 
 export default {
   light: {
