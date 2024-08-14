@@ -1,24 +1,45 @@
-import React, { useState } from "react";
-import { Text, View, StyleSheet } from "react-native";
+import React, { useState, useEffect, useCallback } from "react";
+import { Text, View, StyleSheet, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Analysis from "./Analysis";
 import Monthly from "./Monthly";
+import { useHomeData } from "../UserContext";
 import { data } from "./TestAnalyticsData";
 import StyledNavHeader from "../Styled/StyledNavHeader";
 import StyledTabContainer from "../Styled/StyledTabContainer";
 import { ScrollView } from "react-native";
+import { NavigationProp, ParamListBase } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 
 export default function Home() {
   const curDate = new Date();
-
   const [page, setPage] = useState("Analysis");
   const [infoType, setInfoType] = useState("incomes");
   const [date, setDate] = useState({ year: curDate.getFullYear(), month: curDate.getMonth() });
-
+  const {crops, user, monthlyTrendData } = useHomeData(); 
+  const [isLoading, setIsLoading] = useState<boolean>(true);  
+  console.log(crops) 
+  console.log(user) 
+  console.log(monthlyTrendData) 
+  
   function changePage(page: any, date: any) {
     setDate(date);
     setPage(page);
+  }
+
+  useEffect(() => {
+    if (monthlyTrendData) {
+      setIsLoading(false);
+    }
+  }, [monthlyTrendData]);
+
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.loadingContainer}>
+        <ActivityIndicator size="large" color="#1c804d" />
+      </SafeAreaView>
+    );
   }
 
   return (
@@ -33,7 +54,7 @@ export default function Home() {
 
             {/* Content Section */}
             
-              {page === "Analysis" && <Analysis setPage={changePage} data={data} curDate={date} />}
+              {page === "Analysis" && <Analysis setPage={changePage} data={data} monthlyData={monthlyTrendData} curDate={date} />}
               {page === "Monthly" && <Monthly setPage={setPage} data={data} curDate={date} />} 
             
           
@@ -88,6 +109,11 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "column",
     width: "100%",
+    alignItems: "center",
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: "center",
     alignItems: "center",
   },
 });

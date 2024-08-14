@@ -296,7 +296,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 20,
-    color: '#B1C2B9'
+    color: '#B1C2B9',
+    fontWeight: '400',
     },
   units: {
     marginTop: -5,

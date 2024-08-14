@@ -1,16 +1,18 @@
-import React, { useState } from "react";
-import { Text, View, StyleSheet, Image, Button, TouchableOpacity } from "react-native";
+import React, { useState, useMemo } from "react";
+import { Text, View, StyleSheet, Image, Button, TouchableOpacity, TouchableWithoutFeedback, GestureResponderEvent } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router } from 'expo-router';
-
+import { PieChart } from 'react-native-gifted-charts';
+import * as Colors from '../../constants/Colors';
 import StyledInfoButton from "../Styled/StyledInfoButton";
-import * as Colors from "../../constants/Colors";
 import StyledButton from "../Styled/StyledButton";
 import StyledDropdown from "../Styled/StyledDropdown";
 import StyledInput from "../Styled/StyledInput";
 import StyledAnalysisGraph from "../Styled/StyledAnalysisGraph";
+import StyledTooltip from "../Styled/StyledTooltip";
 import { ScrollView } from "react-native-gesture-handler";
+import { Gesture } from "react-native-gesture-handler/lib/typescript/handlers/gestures/gesture";
 
 export interface Entry {
   name: string;
@@ -19,10 +21,85 @@ export interface Entry {
   date: string;
 }
 
-export default function Analysis({ setPage, data, curDate }: { setPage: any, data: any, curDate: any }) {
+  const colorArray = [Colors.lightGreen, Colors.lighterGreen, Colors.yellow, Colors.darkGreen, Colors.paleGreen];
+
+  type SliceData = {
+    totalMonthlyExpenses: number;
+    totalMonthlyRevenues: number;
+    expenseCategories: {
+      category: string;
+      total: number;
+      percentage: string;
+    }[];
+    revenueCategories: {
+      category: string;
+      total: number;
+      percentage: string;
+    }[];
+  };
+
+  const dummyPie: SliceData = 
+  {
+    "totalMonthlyExpenses": 2500,
+    "totalMonthlyRevenues": 3000,
+    "expenseCategories": [
+      {
+        "category": "Groceries",
+        "total": 600,
+        "percentage": "24.00"
+      },
+      {
+        "category": "Rent",
+        "total": 1000,
+        "percentage": "40.00"
+      },
+      {
+        "category": "Utilities",
+        "total": 300,
+        "percentage": "12.00"
+      },
+      {
+        "category": "Entertainment",
+        "total": 400,
+        "percentage": "16.00"
+      },
+      {
+        "category": "Transportation",
+        "total": 200,
+        "percentage": "8.00"
+      }
+    ],
+    "revenueCategories": [
+      {
+        "category": "Salary",
+        "total": 2500,
+        "percentage": "83.33"
+      },
+      {
+        "category": "Freelance",
+        "total": 400,
+        "percentage": "13.33"
+      },
+      {
+        "category": "Interest",
+        "total": 100,
+        "percentage": "3.33"
+      }
+    ]
+  };
+
+
+
+export default function Analysis({ setPage, data, monthlyData, curDate }: { setPage: any, data: any, monthlyData: any, curDate: any }) {
 
   const [infoType, setInfoType] = useState("incomes");
   const [entryPage, setEntryPage] = useState(false);
+  // handling states for pop-ups on pieChart
+  const [selectedSlice, setSelectedSlice] = useState<{ category: string; total: number; percentage: string } | null>(null);
+
+  const handleSlicePress = (slice: { category: string; total: number; percentage: string }) => {
+    setSelectedSlice(slice);
+  };
 
   const [entryInfo, setEntryInfo] = useState<Entry>({
     name: "",
@@ -35,6 +112,10 @@ export default function Analysis({ setPage, data, curDate }: { setPage: any, dat
     setPage("Monthly", date);
   }
 
+  interface LabelItem {
+    text: string;
+  }
+
   const DATA = Array.from({ length: 31 }, (_, i) => ({
     day: i,
     lowTmp: 20 + 10 * Math.random(),
@@ -42,15 +123,71 @@ export default function Analysis({ setPage, data, curDate }: { setPage: any, dat
   }));
   console.log(curDate.year, [curDate.month]);
 
+  // changed the getMonthlyTrends so that it will automatically pass back this month data, no need to check for year and month 
+  // on the frontend
+
+  // Create a memoized color map for categories
+  const categoryColorMap = useMemo(() => {
+    const map = new Map();
+    const allCategories = [
+      ...monthlyData.expenseCategories.map((cat: { category: string }) => cat.category),
+      ...monthlyData.revenueCategories.map((cat: { category: string }) => cat.category)
+    ];
+    
+    allCategories.forEach((category, index) => {
+      map.set(category, colorArray[index % colorArray.length]);
+    });
+    
+    return map;
+  }, []);
+
+  console.log('Analysis Page:', monthlyData);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
         <View style={styles.insightsContainer}>
             <View style={styles.insightsInfoSection}>
               <Text style={styles.insightsTitleText}>Monthly Insights</Text>
-              <View style={styles.spread}>
-                <StyledInfoButton title="Income" selected={infoType === "incomes"} info={"$" + data[curDate.year][curDate.month].totalincome} onPress={() => setInfoType("incomes")} />
-                <StyledInfoButton title="Expenses" selected={infoType === "expenses"} info={"$" + data[curDate.year][curDate.month].totalexpenses} onPress={() => setInfoType("expenses")} />
+              <View>
+                <View style={styles.spread}>
+                <View>
+                  <StyledInfoButton title="Total Income" selected={infoType === "incomes"} info={"$" + monthlyData.totalMonthlyRevenues} onPress={() => setInfoType("incomes")} />
+                  <StyledInfoButton title="Total Expenditure" selected={infoType === "expenses"} info={"$" + monthlyData.totalMonthlyExpenses} onPress={() => setInfoType("expenses")} />
+                </View>
+                <View style={styles.pie}>
+                  <PieChart 
+                    data={infoType === "incomes" 
+                      ? monthlyData.revenueCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
+                          value: cat.total,
+                          color: categoryColorMap.get(cat.category), 
+                          text: cat.category
+                        }))
+                      : monthlyData.expenseCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
+                          value: cat.total,
+                          color: categoryColorMap.get(cat.category), 
+                        }))
+                    }
+                    onPress={(item: number, index: number) => {
+                      handleSlicePress(infoType === "incomes" 
+                        ? monthlyData.revenueCategories[index] 
+                        : monthlyData.expenseCategories[index]);
+                    }}
+                    radius={60}
+                    strokeWidth={1}
+                    strokeColor={Colors.lightGreen}
+                    backgroundColor="transparent"
+                  />
+                  {selectedSlice && (
+                    <StyledTooltip
+                      label={selectedSlice.category}
+                      percentage={selectedSlice.percentage}
+                      empiricalValue={selectedSlice.total}
+                      color={categoryColorMap.get(selectedSlice.category)} 
+                    />
+                  )}
+                </View>
+                </View>
               </View>
             </View>
           </View>
@@ -369,6 +506,7 @@ const styles = StyleSheet.create({
   },
   spread: {
     flexDirection: 'row',
+    marginBottom: 270,
   },
   inputBackground: {
     flexDirection: "column",
@@ -396,5 +534,17 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 16,
     fontWeight: "bold",
+  },
+  textStyle: {
+    color: 'black',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  pie: {
+    flex: 1, 
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
