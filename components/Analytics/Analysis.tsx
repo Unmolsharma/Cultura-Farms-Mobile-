@@ -21,24 +21,24 @@ export interface Entry {
   date: string;
 }
 
-const colorArray = [Colors.lightGreen, Colors.lighterGreen, Colors.yellow, Colors.darkGreen, Colors.paleGreen];
+  const colorArray = [Colors.lightGreen, Colors.lighterGreen, Colors.yellow, Colors.darkGreen, Colors.paleGreen];
 
-type SliceData = {
-  totalMonthlyExpenses: number;
-  totalMonthlyRevenues: number;
-  expenseCategories: {
-    category: string;
-    total: number;
-    percentage: string;
-  }[];
-  revenueCategories: {
-    category: string;
-    total: number;
-    percentage: string;
-  }[];
-};
+  type SliceData = {
+    totalMonthlyExpenses: number;
+    totalMonthlyRevenues: number;
+    expenseCategories: {
+      category: string;
+      total: number;
+      percentage: string;
+    }[];
+    revenueCategories: {
+      category: string;
+      total: number;
+      percentage: string;
+    }[];
+  };
 
-const dummyPie: SliceData = 
+  const dummyPie: SliceData = 
   {
     "totalMonthlyExpenses": 2500,
     "totalMonthlyRevenues": 3000,
@@ -94,7 +94,6 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
 
   const [infoType, setInfoType] = useState("incomes");
   const [entryPage, setEntryPage] = useState(false);
-
   // handling states for pop-ups on pieChart
   const [selectedSlice, setSelectedSlice] = useState<{ category: string; total: number; percentage: string } | null>(null);
 
@@ -141,6 +140,8 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
     
     return map;
   }, []);
+
+  console.log('Analysis Page:', monthlyData);
 
   return (
     <SafeAreaView style={styles.safeArea}>

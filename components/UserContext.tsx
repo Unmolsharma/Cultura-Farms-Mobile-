@@ -246,8 +246,8 @@ export const useHomeData = () => {
       setCrops(res || [])
     );
     fetchData(authState?.token || "")(
-      "/Finances/getMonthlyTrends", // changed from getMonthlyExpenses -- should bring in both expenses and revenue, need to specify type
-      setMonthlyTrendData
+      "/finances/getMonthlyTrends",  (res: any) => // changed from getMonthlyExpenses -- should bring in both expenses and revenue, need to specify type
+      setMonthlyTrendData(res || [])
     );
   }, [authState]);
 
