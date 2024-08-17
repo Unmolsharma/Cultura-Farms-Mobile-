@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
-import axios from 'axios';
-import { tintColorLight, darkGreen, lightGray, darkGray } from "@/constants/Colors";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Image } from 'react-native';
+import StyledNavHeader from "@/components/Styled/StyledNavHeader"; 
+import axios from 'axios'; 
 
 const Aigron = () => {
-  const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
+  const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string }[]>([]);
 
   const handleSendMessage = async () => {
     if (input.trim() === '') return;
@@ -21,83 +21,117 @@ const Aigron = () => {
       setMessages([...newMessages, { role: 'bot', content: botMessage }]);
     } catch (error) {
       console.error('Failed to send message:', error);
+      setMessages([...newMessages, { role: 'bot', content: 'Sorry, there was an issue connecting to the server.' }]);
     }
   };
 
   return (
-    <View style={styles.container}>
-      <ScrollView style={styles.chatContainer}>
-        {messages.map((msg, index) => (
-          <View key={index} style={[styles.message, msg.role === 'user' ? styles.userMessage : styles.botMessage]}>
-            <Text style={styles.messageText}>{msg.content}</Text>
-          </View>
-        ))}
+    <SafeAreaView style={styles.container}>
+      <ScrollView style={styles.scrollView}>
+        <View style={styles.header}>
+          <Image
+            source={require('../../assets/images/home-logo.png')}
+            style={styles.image}
+          />
+        </View>
+        <StyledNavHeader title="Ai-Gronomist" />
+        <ScrollView style={styles.chatContainer}>
+          {messages.map((msg, index) => (
+            <View key={index} style={msg.role === 'user' ? styles.userMessage : styles.botMessage}>
+              <Text style={styles.messageText}>{msg.content}</Text>
+            </View>
+          ))}
+        </ScrollView>
       </ScrollView>
-
       <View style={styles.inputContainer}>
         <TextInput
-          style={styles.input}
+          style={styles.textInput}
           value={input}
           onChangeText={setInput}
           placeholder="Type your message..."
-          placeholderTextColor={darkGray}
         />
         <TouchableOpacity onPress={handleSendMessage} style={styles.sendButton}>
           <Text style={styles.sendButtonText}>Send</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: lightGray,
+    backgroundColor: '#ffffff',
+  },
+  scrollView: {
+    flex: 1,
+  },
+  header: {
+    display: 'flex',
+    alignItems: 'center',
     padding: 10,
+    backgroundColor: '#f9f9f9',
+  },
+  image: {
+    width: 100,
+    height: 30,
   },
   chatContainer: {
     flex: 1,
-    marginBottom: 10,
-  },
-  message: {
     padding: 10,
-    borderRadius: 5,
-    marginVertical: 5,
-    maxWidth: '80%',
+    backgroundColor: '#f9f9f9',
   },
   userMessage: {
-    backgroundColor: tintColorLight,
     alignSelf: 'flex-end',
+    backgroundColor: '#d2e8d5',  
+    borderRadius: 10,
+    padding: 10,
+    marginVertical: 5,
+    maxWidth: '70%',
   },
   botMessage: {
-    backgroundColor: darkGreen,
     alignSelf: 'flex-start',
+    backgroundColor: '#4f6d59',  
+    borderRadius: 10,
+    padding: 10,
+    marginVertical: 5,
+    maxWidth: '70%',
   },
   messageText: {
-    color: '#fff',
+    fontSize: 16,
+    fontFamily: 'System',
+    fontStyle: 'italic',
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
-  input: {
-    flex: 1,
-    backgroundColor: '#fff',
     padding: 10,
-    borderRadius: 5,
-    borderColor: darkGray,
+    backgroundColor: '#ffffff',
+    borderTopWidth: 1,
+    borderTopColor: '#ddd',
+  },
+  textInput: {
+    flex: 1,
     borderWidth: 1,
+    borderColor: '#ddd',
+    borderRadius: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
     marginRight: 10,
+    fontFamily: 'System',
+    fontStyle: 'italic',
   },
   sendButton: {
-    backgroundColor: tintColorLight,
-    padding: 10,
-    borderRadius: 5,
+    backgroundColor: '#4f6d59',  
+    borderRadius: 20,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
   },
   sendButtonText: {
-    color: '#fff',
+    color: '#ffffff',
     fontWeight: 'bold',
+    fontFamily: 'System',
+    fontStyle: 'italic',
   },
 });
 
