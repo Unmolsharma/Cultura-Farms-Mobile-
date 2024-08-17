@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Image } from 'react-native';
 import StyledNavHeader from "@/components/Styled/StyledNavHeader"; 
+import colorConst from "../../constants/Colors";
 import axios from 'axios'; 
 
 const Aigron = () => {
@@ -83,7 +84,7 @@ const styles = StyleSheet.create({
   },
   userMessage: {
     alignSelf: 'flex-end',
-    backgroundColor: '#d2e8d5',  
+    backgroundColor: paleGreen,  
     borderRadius: 10,
     padding: 10,
     marginVertical: 5,
@@ -91,7 +92,7 @@ const styles = StyleSheet.create({
   },
   botMessage: {
     alignSelf: 'flex-start',
-    backgroundColor: '#4f6d59',  
+    backgroundColor: lightGreen,  
     borderRadius: 10,
     padding: 10,
     marginVertical: 5,
@@ -100,7 +101,6 @@ const styles = StyleSheet.create({
   messageText: {
     fontSize: 16,
     fontFamily: 'System',
-    fontStyle: 'italic',
   },
   inputContainer: {
     flexDirection: 'row',
@@ -119,7 +119,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     marginRight: 10,
     fontFamily: 'System',
-    fontStyle: 'italic',
   },
   sendButton: {
     backgroundColor: '#4f6d59',  
@@ -131,7 +130,6 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontWeight: 'bold',
     fontFamily: 'System',
-    fontStyle: 'italic',
   },
 });
 
