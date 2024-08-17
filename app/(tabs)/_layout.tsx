@@ -136,6 +136,13 @@ export default function AppLayout() {
           headerShown: false,
         }}
         />
+      <Tabs.Screen 
+        name="Aigron"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+        />  
 
     </Tabs>
   );

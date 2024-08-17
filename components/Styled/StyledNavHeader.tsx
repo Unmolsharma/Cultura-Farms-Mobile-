@@ -1,22 +1,18 @@
-// StyledNavHeader.tsx
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { Link } from 'expo-router';
 
 interface StyledNavHeaderProps {
   title: string;
   onNotificationPress?: () => void;
-  onChatPress?: () => void;
 }
-const handleMessagePress = (): void => {
-    console.log("message");
-  }
-  const handleNotficationPress = (): void => {
-    console.log("notifcation");
-  }
-
 
 const StyledNavHeader: React.FC<StyledNavHeaderProps> = ({ title }) => {
+  const handleNotficationPress = (): void => {
+    console.log("notification");
+  };
+
   return (
     <View style={styles.homeBannerContainer}>
       <View>
@@ -30,9 +26,9 @@ const StyledNavHeader: React.FC<StyledNavHeaderProps> = ({ title }) => {
             color="black"
           />
         </TouchableOpacity>
-        <TouchableOpacity onPress={handleMessagePress}>
+        <Link href="/Aigron">
           <MaterialIcons name="chat" size={28} color="black" />
-        </TouchableOpacity>
+        </Link>
       </View>
     </View>
   );
