@@ -1,7 +1,7 @@
 
 function formatDate(dateString: string): string {
     const date = new Date(dateString);
-    const options: Intl.DateTimeFormatOptions = { year: "numeric", month: "long", day: "numeric" };
+    const options: Intl.DateTimeFormatOptions = { year: "numeric", month: "short", day: "numeric" };
     const formattedDate = date.toLocaleDateString("en-US", options);
   
     let day = date.getDate();

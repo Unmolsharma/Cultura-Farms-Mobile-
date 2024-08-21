@@ -51,8 +51,10 @@ const styles = StyleSheet.create({
     width: 80,
   },
   homeText: {
-    fontSize: 30,
-    fontWeight: "bold",
+    fontSize: 28,
+    fontWeight: "600",
+    letterSpacing: -0.5,
+
   },
 });
 

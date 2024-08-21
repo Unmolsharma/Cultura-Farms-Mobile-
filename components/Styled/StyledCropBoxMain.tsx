@@ -1,5 +1,7 @@
 import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import * as Colors from "../../constants/Colors"
+import { MaterialIcons } from '@expo/vector-icons';
 
 type CropBoxProps = {
     cropType: string;
@@ -17,10 +19,11 @@ const StyledCropBoxMain: React.FC<CropBoxProps> = ({
     return (
         <View style={styles.container}>
             <Text style={styles.cropTypeText}>{cropType}</Text>
-            <Text style={styles.stageText}>Next Stage: {nextStage}</Text>
             <Text style={styles.dateText}>{plantedDate}</Text>
+            <Text style={styles.stageText}>Stage: {nextStage}</Text>
             <TouchableOpacity onPress={onDetailsPress} style={styles.detailsButton}>
                 <Text style={styles.detailsButtonText}>Details</Text>
+                <MaterialIcons name="chevron-right" size={24} color="#1c804d" style={styles.chevron}/>
             </TouchableOpacity>
         </View>
     )
@@ -37,38 +40,43 @@ const styles = StyleSheet.create({
         width: 0,
         height: 2,
       },
-      shadowOpacity: 0.25,
+      shadowOpacity: 0.75,
       shadowRadius: 3.84,
       elevation: 5,
       marginBottom: 16,
     },
     cropTypeText: {
-      fontWeight: 'bold',
-      fontSize: 18,
-      marginBottom: 8,
+      fontWeight: '600',
+      fontSize: 24,
+      marginBottom: 5,
       textTransform: "capitalize",
+      letterSpacing: -0.5, 
     },
     stageText: {
       fontSize: 16,
-      marginBottom: 4,
+      marginBottom: 2,
+      letterSpacing: -0.1,
+      fontWeight: '500',
     },
     dateText: {
-      fontSize: 16,
-      color: 'grey',
+      fontSize: 14,
+      color: Colors.subheadingGrey,
       marginBottom: 8,
+      marginTop: -7,
     },
     detailsButton: {
-      // marginTop: 8,
-      // alignSelf: 'flex-start',
-      // paddingVertical: 4,
-      // paddingHorizontal: 8,
-      // borderRadius: 4,
-      // backgroundColor: '#E8E8E8',
+      flexDirection: 'row',
+      alignItems: 'center',
     },
     detailsButtonText: {
       fontSize: 16,
-      color: 'green',
+      color: Colors.lightGreen,
+      fontWeight: '700',
     },
+    chevron: {
+      marginTop: 3,
+      marginLeft: -2,
+    }
   });
   
   export default StyledCropBoxMain;

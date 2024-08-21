@@ -47,7 +47,7 @@ export default function Market() {
           {data?.growthStagesData && data.growthStagesData.length > 0 ? (
             <>
               <Text style={[styles.highlight]}>
-                {data.growthStagesData[0].stage}
+                Stage: {data.growthStagesData[0].stage}
               </Text>
               <Text style={styles.recommendation}>
                 {data.growthStagesData[0].recommendation}
@@ -60,16 +60,16 @@ export default function Market() {
           )}
            <View>
             <View style={styles.infoContainer}>
-              <Text style={[styles.infoText]}>Growing Degree Days</Text>
               <Text style={[styles.infoHighlight]}>{data?.growingDegreeDays}</Text>
+              <Text style={[styles.infoText]}>Growing Degree Days</Text>
             </View>
             <View style={styles.infoContainer}>
-              <Text style={[styles.infoText]}>Days to Maturity</Text>
               <Text style={[styles.infoHighlight]}>{data?.daysToMaturity}</Text>
+              <Text style={[styles.infoText]}>Days to Maturity</Text>
             </View>
             <View style={styles.infoContainer}>
-              <Text style={[styles.infoText]}>Relative Maturity</Text>
               <Text style={[styles.infoHighlight]}>{data?.relativeMaturity}</Text>
+              <Text style={[styles.infoText]}>Relative Maturity</Text>
             </View>
            </View>
           
@@ -117,7 +117,9 @@ const styles = StyleSheet.create({
   },
   address: {
     paddingTop: 0,
-  },
+    fontWeight: '400',
+    letterSpacing: -0.25,
+  },  
   marginBottom: {
     marginBottom: -8,
   },
@@ -165,7 +167,8 @@ const styles = StyleSheet.create({
     color: "#F7F7F7",
     marginBottom: 0,
     marginTop: 15,
-    fontWeight: "500",
+    fontWeight: "300",
+    letterSpacing: -1,
   },
   separator: {
     marginVertical: 30,
@@ -195,16 +198,20 @@ const styles = StyleSheet.create({
       elevation: 5,
   },
   infoText: {
-    color: 'white',
-    marginTop: 5,
+    marginTop: 0,
+    marginBottom: 3,
     letterSpacing: -0.4,
-
+    alignSelf: 'flex-start',
+    marginLeft: 30,
+    color: Colors.subheadingGrey,
   },
   infoHighlight: {
     color: 'white',
-    fontSize: 28, 
-    fontWeight: '300',
-    marginBottom: 5,
+    fontSize: 30, 
+    fontWeight: '400',
+    marginBottom: -2,
+    alignSelf: 'flex-start',
+    marginLeft: 35, 
   },
   lightThemeText: {
     color: "black",
