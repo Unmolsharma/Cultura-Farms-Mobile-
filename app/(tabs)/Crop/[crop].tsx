@@ -49,17 +49,7 @@ export default function Market() {
               <Text style={[styles.highlight]}>
                 {data.growthStagesData[0].stage}
               </Text>
-              <Text
-                style={[
-                  styles.growthInfo,
-                  themeTextStyle,
-                  styles.marginTop,
-                  styles.marginBottom,
-                ]}
-              >
-                Recommendation:{" "}
-              </Text>
-              <Text style={styles.highlight}>
+              <Text style={styles.recommendation}>
                 {data.growthStagesData[0].recommendation}
               </Text>
             </>
@@ -116,6 +106,14 @@ const styles = StyleSheet.create({
     color: "#F7F7F7",
     backgroundColor: "#84a98c",
     overflow: "scroll",
+    shadowColor: Colors.lightGreen,
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5,
   },
   address: {
     paddingTop: 0,
@@ -129,8 +127,16 @@ const styles = StyleSheet.create({
   },
   delete: {
     marginTop: 20,
-    backgroundColor: "#f57884",
+    backgroundColor: Colors.deleteColor,
     marginBottom: 30,
+    shadowColor: Colors.deleteColor,
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5,
   },
   heading: {
     marginBottom: 3,
@@ -145,7 +151,14 @@ const styles = StyleSheet.create({
   highlight: {
     color: "#1c804d",
     fontSize: 20,
-    marginTop: 10,
+    marginTop: 15,
+    letterSpacing: -0.7,
+  },
+  recommendation: {
+    fontSize: 16,
+    lineHeight: 36,
+    letterSpacing: -0.1,
+    marginTop: -5,
   },
   subheading: {
     fontSize: 20,
@@ -172,10 +185,20 @@ const styles = StyleSheet.create({
     color: 'white',
     minHeight: 60, 
     alignItems: 'center',
+    shadowColor: Colors.lightGreen,
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5,
   },
   infoText: {
     color: 'white',
     marginTop: 5,
+    letterSpacing: -0.4,
+
   },
   infoHighlight: {
     color: 'white',

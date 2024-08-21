@@ -23,6 +23,14 @@ const StyledBackButton = ({ ...props }: any) => {
       margin: 12,
       maxHeight: 90,
       maxWidth: 50, 
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 0,
+        height: 2,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+      elevation: 5,
     },
     text: {
       color: "white",

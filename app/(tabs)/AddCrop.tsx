@@ -123,14 +123,18 @@ export default function ModalScreen() {
         <StyledButton
           style={styles.submitButton}
           title="Submit"
-          onPress={() =>
-            addCrop(
-              cropType,
-              address,
-              formatTimestampToDateString(plantingDate),
-              authState?.token || ""
-            )
-          }
+          onPress={() => {
+            if (cropType && address && plantingDate) {
+              addCrop(
+                cropType, 
+                address, 
+                formatTimestampToDateString(plantingDate),
+                authState?.token || ""
+              );
+            } else {
+              alert("Please fill in all fields.")
+            }
+          }}
         />
       </View>
 
@@ -167,7 +171,7 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 20,
-    color: Colors.darkGreen,
+    color: Colors.lightGreen,
   },
   datePickerContainer: {
     marginBottom: 20,
@@ -202,7 +206,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   submitButton: {
-    backgroundColor: Colors.darkGreen,
+    backgroundColor: Colors.lightGreen,
   },
 });
 

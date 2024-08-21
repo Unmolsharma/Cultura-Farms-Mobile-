@@ -14,6 +14,7 @@ import { ScrollView } from "react-native";
 import StyledNavHeader from "@/components/Styled/StyledNavHeader";
 import StyledTabContainer from "@/components/Styled/StyledTabContainer";
 import { SafeAreaView } from "react-native-safe-area-context";
+import * as Colors from "@/constants/Colors";
 
 export default function Crops() {
   const { crops } = useHomeData();
@@ -75,7 +76,7 @@ const styles = StyleSheet.create({
     minWidth: "60%",
     borderRadius: 30,
     textAlign: "center",
-    shadowColor: "#000",
+    shadowColor: Colors.lightGreen,
     shadowOffset: {
       width: 0,
       height: 2,

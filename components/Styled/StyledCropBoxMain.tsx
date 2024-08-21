@@ -29,7 +29,7 @@ const StyledCropBoxMain: React.FC<CropBoxProps> = ({
 
 const styles = StyleSheet.create({
     container: {
-      backgroundColor: 'white',
+      backgroundColor: '#fffffc',
       padding: 20,
       borderRadius: 8,
       shadowColor: '#000',
