@@ -69,15 +69,13 @@ export default function Home() {
           <View style={styles.cropSection}>
             {!crops && <Text>No crops found!</Text>}
             {crops !== undefined &&
-              displayedCrops?.map((item, index) => (
+              displayedCrops?.map((crop, index) => (
                 <StyledCropBox
                   key={index}
-                  cropType={item?.cropType}
-                  nextStage={item?.growthStagesData?.[0]?.stage}
-                  plantedDate={formatDate(item?.plantedDate)}
-                  onDetailsPress={() => {
-                    // Add handling here
-                  }}
+                  cropType={crop?.cropType}
+                  nextStage={crop?.growthStagesData?.[0]?.stage}
+                  plantedDate={formatDate(crop?.plantedDate)}
+                  onDetailsPress={() => router.push(`/Crop/${crop?._id}`)}
                 />
               ))}
           </View>
@@ -206,8 +204,10 @@ const styles = StyleSheet.create({
     zIndex: 100,
   },
   productTrendTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
-    marginBottom: 15,
+    fontSize: 24,
+    fontWeight: "600",
+    marginBottom: 17,
+    letterSpacing: -0.5,
+    
   },
 });

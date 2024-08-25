@@ -17,6 +17,7 @@ import {
   renderDailyForecast,
   renderHourlyForecast,
 } from "../functions/miscWeatherFunctions";
+import * as Colors from "../../constants/Colors"
 
 const shadowColor = "hsla(0, 0%, 62%, 1)";
 
@@ -250,7 +251,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
   },
   grey: {
-    color: "#B1C2B9",
+    color: Colors.subheadingGrey,
   },
   greenBG: {
     backgroundColor: "#1c804d",
