@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
+import { API_URL } from '@/components/AuthContext';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Image } from 'react-native';
 import StyledNavHeader from "@/components/Styled/StyledNavHeader"; 
 import axios from 'axios'; 
 
 const Aigron = () => {
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string }[]>([]);
+  const [messages, setMessages] = useState([]);
 
   const handleSendMessage = async () => {
     if (input.trim() === '') return;
@@ -15,8 +16,8 @@ const Aigron = () => {
     setInput('');
 
     try {
-      const response = await axios.post('/api/chatbot', { message: input });
-      const botMessage = response.data.botMessage;
+      const response = await axios.post(`${API_URL}/chat/chat`, { message: input });
+      const botMessage = response.data.reply;
 
       setMessages([...newMessages, { role: 'bot', content: botMessage }]);
     } catch (error) {
@@ -38,7 +39,9 @@ const Aigron = () => {
         <ScrollView style={styles.chatContainer}>
           {messages.map((msg, index) => (
             <View key={index} style={msg.role === 'user' ? styles.userMessage : styles.botMessage}>
-              <Text style={styles.messageText}>{msg.content}</Text>
+              <Text style={msg.role === 'user' ? styles.userMessageText : styles.botMessageText}>
+                {msg.content}
+              </Text>
             </View>
           ))}
         </ScrollView>
@@ -79,7 +82,7 @@ const styles = StyleSheet.create({
   chatContainer: {
     flex: 1,
     padding: 10,
-    backgroundColor: '#f9f9f9',
+    backgroundColor: 'white',
   },
   userMessage: {
     alignSelf: 'flex-end',
@@ -100,7 +103,12 @@ const styles = StyleSheet.create({
   messageText: {
     fontSize: 16,
     fontFamily: 'System',
-    fontStyle: 'italic',
+  },
+  userMessageText: {
+    color: '#000000',
+  },
+  botMessageText: {
+    color: '#ffffff',
   },
   inputContainer: {
     flexDirection: 'row',
@@ -119,7 +127,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     marginRight: 10,
     fontFamily: 'System',
-    fontStyle: 'italic',
   },
   sendButton: {
     backgroundColor: '#4f6d59',  
@@ -131,7 +138,6 @@ const styles = StyleSheet.create({
     color: '#ffffff',
     fontWeight: 'bold',
     fontFamily: 'System',
-    fontStyle: 'italic',
   },
 });
 
