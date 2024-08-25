@@ -60,17 +60,19 @@ export default function Market() {
           )}
            <View>
             <View style={styles.infoContainer}>
-              <Text style={[styles.infoHighlight]}>{data?.growingDegreeDays}</Text>
+
               <Text style={[styles.infoText]}>Growing Degree Days</Text>
+              <Text style={[styles.infoHighlight]}>{Math.round((data?.growingDegreeDays ?? 0 + Number.EPSILON) * 100) / 100}</Text>
             </View>
-            <View style={styles.infoContainer}>
+            {/* <View style={styles.infoContainer}>
+              <Text style={[styles.infoText]}>Days to Maturity</Text>
               <Text style={[styles.infoHighlight]}>{data?.daysToMaturity}</Text>
               <Text style={[styles.infoText]}>Days to Maturity</Text>
             </View>
             <View style={styles.infoContainer}>
               <Text style={[styles.infoHighlight]}>{data?.relativeMaturity}</Text>
-              <Text style={[styles.infoText]}>Relative Maturity</Text>
-            </View>
+
+            </View> */}
            </View>
           
 

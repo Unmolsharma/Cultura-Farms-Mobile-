@@ -44,7 +44,7 @@ export default function ModalScreen() {
   };
 
   const confirmIOSDate = () => {
-    setFinanceDate(date.getTime());
+    setFinanceDate(date.toDateString());
     toggleDatePicker();
   };
 
