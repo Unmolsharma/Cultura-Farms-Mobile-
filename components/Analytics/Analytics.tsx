@@ -14,10 +14,11 @@ import { useFocusEffect } from '@react-navigation/native';
 
 export default function Home() {
   const curDate = new Date();
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
   const [page, setPage] = useState("Analysis");
   const [infoType, setInfoType] = useState("incomes");
   const [date, setDate] = useState({ year: curDate.getFullYear(), month: curDate.getMonth() });
-  const {crops, user, monthlyTrendData } = useHomeData(); 
+  const {crops, user, monthlyTrendData } = useHomeData(refetchTrigger); 
   const [isLoading, setIsLoading] = useState<boolean>(true);  
   console.log(crops) 
   console.log(user) 
@@ -27,6 +28,16 @@ export default function Home() {
     setDate(date);
     setPage(page);
   }
+
+  const triggerRefetch = useCallback(() => {
+    setRefetchTrigger(prev => prev + 1);
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      triggerRefetch(); // Call triggerRefetch when the tab is focused
+    }, [])
+  );
 
   useEffect(() => {
     if (monthlyTrendData) {

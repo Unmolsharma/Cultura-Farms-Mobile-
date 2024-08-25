@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import { Image, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import { useHomeData } from "../../components/UserContext";
 import { Text, View } from "../../components/Themed";
@@ -9,42 +10,14 @@ import WeatherAlertsTab from "../../components/Weather/WeatherAlertsTab";
 import WeatherTab from "../../components/Weather/WeatherTab";
 import StyledNavHeader from "@/components/Styled/StyledNavHeader";
 
-const sampleData = [
-  { quarter: 1, earnings: 13000 },
-  { quarter: 2, earnings: 16500 },
-  { quarter: 3, earnings: 14250 },
-  { quarter: 4, earnings: 19000 },
-];
-
-const timeSlots = [
-  { label: "24 hours", value: 24, style: { fontSize: 20 } },
-  { label: "48 hours", value: 48, style: { fontSize: 20 } },
-  { label: "3 days", value: 72, style: { fontSize: 20 } },
-];
-
-const sampleDataLine = [
-  { x: 1, y: 2 },
-  { x: 2, y: 3 },
-  { x: 3, y: 5 },
-  { x: 4, y: 4 },
-  { x: 5, y: 7 },
-];
-
-interface User {
-  farm: string;
-  latitute?: number; // Assuming latitude and longitude are optional
-  longitude?: number;
-  latitude?: number;
-  // Add other user properties as needed
-}
-
 interface Location {
   city: string;
   state: string;
 }
 
 export default function Weather() {
-  const { user } = useHomeData(); // Ensure useHomeData returns a typed response
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
+  const { user } = useHomeData(refetchTrigger); // Ensure useHomeData returns a typed response
   const [location, setLocation] = useState<Location>({ city: "", state: "" });
   const [timeWindow, setTimeWindow] = useState<number>(24);
   const [activeTab, setActiveTab] = useState<string>("Weather");
@@ -58,7 +31,7 @@ export default function Weather() {
               console.log(loc);
               setLocation({ city: loc.city, state: loc.state });
             } else {
-              setLocation({ city: "London", state: "Ontario" });
+              setLocation({ city: "Location", state: "Unknown" });
             }
           })
           .catch((error) => console.error("Failed to find location:", error));
@@ -69,6 +42,16 @@ export default function Weather() {
   const handleValueChange = (value: number) => {
     setTimeWindow(value);
   };
+
+  const triggerRefetch = useCallback(() => {
+    setRefetchTrigger(prev => prev + 1);
+  }, []);
+  
+  useFocusEffect(
+    useCallback(() => {
+      triggerRefetch(); // Call triggerRefetch when the tab is focused
+    }, [])
+  );
 
   return (
     <SafeAreaView style={[styles.safeArea, styles.container]}>

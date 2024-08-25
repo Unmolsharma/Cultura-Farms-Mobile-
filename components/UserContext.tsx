@@ -134,7 +134,7 @@ interface FinancePoint {
   amount: number, 
 }
 
-const fetchData = (token: string) => (route: string, onComplete: Function) => {
+export const fetchData = (token: string) => (route: string, onComplete: Function) => {
   return axios
     .get(API_URL + route, {
       headers: {
@@ -160,7 +160,7 @@ export const useCropData = (cropId: string): CropData | null => {
     fetchData(authState?.token || "")(`/crops/${cropId}`, (res: any) =>
       setCropData(res || [])
     );
-  }, [authState]);
+  }, [authState, cropId]);
 
   return cropData;
 };
@@ -231,7 +231,7 @@ export const addNote = (
   // TODO: refetch on add
 };
 
-export const useHomeData = () => {
+export const useHomeData = (trigger: number) => {
   const { authState } = useAuth();
   const [user, setUser] = useState<UserData | null>(null);
   const [crops, setCrops] = useState<[CropData] | null>(null);
@@ -249,7 +249,7 @@ export const useHomeData = () => {
       "/finances/getMonthlyTrends",  (res: any) => // changed from getMonthlyExpenses -- should bring in both expenses and revenue, need to specify type
       setMonthlyTrendData(res || [])
     );
-  }, [authState]);
+  }, [authState, trigger]);
 
   return { user, crops, monthlyTrendData };
 };

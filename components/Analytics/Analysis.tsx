@@ -13,6 +13,7 @@ import StyledAnalysisGraph from "../Styled/StyledAnalysisGraph";
 import StyledTooltip from "../Styled/StyledTooltip";
 import { ScrollView } from "react-native-gesture-handler";
 import { Gesture } from "react-native-gesture-handler/lib/typescript/handlers/gestures/gesture";
+import { capitalizeFirstLetter } from '../functions/miscFunctions';
 
 export interface Entry {
   name: string;
@@ -156,28 +157,34 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
                   <StyledInfoButton title="Total Expenditure" selected={infoType === "expenses"} info={"$" + monthlyData.totalMonthlyExpenses} onPress={() => setInfoType("expenses")} />
                 </View>
                 <View style={styles.pie}>
-                  <PieChart 
-                    data={infoType === "incomes" 
-                      ? monthlyData.revenueCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
-                          value: cat.total,
-                          color: categoryColorMap.get(cat.category), 
-                          text: cat.category
-                        }))
-                      : monthlyData.expenseCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
-                          value: cat.total,
-                          color: categoryColorMap.get(cat.category), 
-                        }))
-                    }
-                    onPress={(item: number, index: number) => {
-                      handleSlicePress(infoType === "incomes" 
-                        ? monthlyData.revenueCategories[index] 
-                        : monthlyData.expenseCategories[index]);
-                    }}
-                    radius={60}
-                    strokeWidth={1}
-                    strokeColor={Colors.lightGreen}
-                    backgroundColor="transparent"
-                  />
+                  {infoType === "incomes" && monthlyData.revenueCategories.length === 0 ? (
+                    <Text style={styles.emptyText}>{capitalizeFirstLetter(`${infoType} are empty. Add an entry below!`)}</Text>
+                  ) : infoType === "expenses" && monthlyData.expenseCategories.length === 0 ? (
+                    <Text style={styles.emptyText}>{capitalizeFirstLetter(`${infoType} are empty. Add an entry below!`)}</Text>
+                  ) : (
+                    <PieChart 
+                      data={infoType === "incomes" 
+                        ? monthlyData.revenueCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
+                            value: cat.total,
+                            color: categoryColorMap.get(cat.category), 
+                            text: cat.category
+                          }))
+                        : monthlyData.expenseCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
+                            value: cat.total,
+                            color: categoryColorMap.get(cat.category), 
+                          }))
+                      }
+                      onPress={(item: number, index: number) => {
+                        handleSlicePress(infoType === "incomes" 
+                          ? monthlyData.revenueCategories[index] 
+                          : monthlyData.expenseCategories[index]);
+                      }}
+                      radius={60}
+                      strokeWidth={1}
+                      strokeColor={Colors.lightGreen}
+                      backgroundColor="transparent"
+                    />
+                  )}
                   {selectedSlice && (
                     <StyledTooltip
                       label={selectedSlice.category}
@@ -434,6 +441,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
+  },
+  emptyText: {
+    fontSize: 16, 
+    color: Colors.lightGreen, 
+    textAlign: 'center',
+    fontWeight: '500',
+    letterSpacing: -0.2,
+    maxWidth: '80%',
   },
   insightsContainer: {
     backgroundColor: "#fff",
