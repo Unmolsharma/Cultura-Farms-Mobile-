@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { API_URL } from '@/components/AuthContext';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, SafeAreaView, Image } from 'react-native';
 import StyledNavHeader from "@/components/Styled/StyledNavHeader"; 
+import colorConst from "../../constants/Colors";
 import axios from 'axios'; 
 
 const Aigron = () => {
@@ -86,7 +87,7 @@ const styles = StyleSheet.create({
   },
   userMessage: {
     alignSelf: 'flex-end',
-    backgroundColor: '#d2e8d5',  
+    backgroundColor: paleGreen,  
     borderRadius: 10,
     padding: 10,
     marginVertical: 5,
@@ -94,7 +95,7 @@ const styles = StyleSheet.create({
   },
   botMessage: {
     alignSelf: 'flex-start',
-    backgroundColor: '#4f6d59',  
+    backgroundColor: lightGreen,  
     borderRadius: 10,
     padding: 10,
     marginVertical: 5,
