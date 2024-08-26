@@ -9,20 +9,20 @@ import StyledButton from "../Styled/StyledButton";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-export default function Monthly({ setPage, data, curDate }:{setPage:any, data: any, curDate:any}) {
+export default function Monthly({ setPage, monthlyData, curDate }:{setPage:any, monthlyData: any, curDate:any}) {
   const [infoType, setInfoType] = useState("incomes");
   const [date, setDate] = useState({year:curDate.year, month:curDate.month});
-  const curData = data[date.year][date.month];
+  const curData = monthlyData[date.year][date.month];
 
   function decreaseMonth() {
     if (date.month === -1) {
-      if (data[date.year - 1][11] === undefined) {
+      if (monthlyData[date.year - 1][11] === undefined) {
         return;
       }
       setDate({ year: date.year - 1, month: 11 });
       return;
     }
-    if (data[date.year][date.month - 1] === undefined) {
+    if (monthlyData[date.year][date.month - 1] === undefined) {
       return;
     }
     setDate({ year: date.year, month: date.month - 1 });
@@ -30,13 +30,13 @@ export default function Monthly({ setPage, data, curDate }:{setPage:any, data: a
 
   function increaseMonth() {
     if (date.month === 11) {
-      if (data[date.year + 1][0] === undefined) {
+      if (monthlyData[date.year + 1][0] === undefined) {
         return;
       }
       setDate({ year: date.year + 1, month: 0 });
       return;
     }
-    if (data[date.year][date.month + 1] === undefined) {
+    if (monthlyData[date.year][date.month + 1] === undefined) {
       return;
     }
     setDate({ year: date.year, month: date.month + 1 });
@@ -45,7 +45,7 @@ export default function Monthly({ setPage, data, curDate }:{setPage:any, data: a
   function getItemsFrequency(items:any) {
     let result:any = {};
     for (let i = 0; i < items.length; i++) {
-      let percentage = items[i].value / (infoType == "incomes" ? curData.totalincome : curData.totalexpenses) * 100;
+      let percentage = items[i].value / (infoType == "incomes" ? curData.totalMonthlyRevenues : curData.totalMonthlyExpenses) * 100;
       if (result[items[i].name] === undefined) {
         result[items[i].name] = {name: items[i].name, value: items[i].value, frequency: 1, percentage: percentage};
         continue;
@@ -64,22 +64,6 @@ export default function Monthly({ setPage, data, curDate }:{setPage:any, data: a
     return list;
   }
 
-  function monthData() {
-    return (
-      <View style={styles.infoContainer}>
-        <MaterialIcons style={styles.backButton} name="arrow-back" onPress={() => setPage("Analysis", curDate)} />
-        <MaterialIcons name="arrow-back-ios" style={{color:"white", marginLeft:10}} size={32} onPress={() => decreaseMonth()} />
-        <View style={styles.mainInfoContainer}>
-          <Text style={styles.monthText}>{MONTHS[date.month]}</Text>
-          <Text style={styles.infoText}>${curData.totalexpenses}</Text>
-          <Text style={styles.percentText}>{Math.round(curData.totalexpenses / curData.budget * 100)}%</Text>
-          {infoType === "expenses" && <Text style={styles.monthlyBudgetText}>Monthly Budget: ${curData.budget}</Text>}
-          {infoType === "incomes" && <Text style={styles.monthlyBudgetText}>Monthly Income Target: ${curData.incomeTarget}</Text>}
-        </View>
-        <MaterialIcons name="arrow-forward-ios" color={"white"} size={32} onPress={() => increaseMonth()} />
-      </View>
-    );
-  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -89,10 +73,10 @@ export default function Monthly({ setPage, data, curDate }:{setPage:any, data: a
           <MaterialIcons name="arrow-back-ios" style={{color:"white", marginLeft:10}} size={32} onPress={() => decreaseMonth()} />
           <View style={styles.mainInfoContainer}>
             <Text style={styles.monthText}>{MONTHS[date.month]}</Text>
-            <Text style={styles.infoText}>${curData.totalexpenses}</Text>
-            <Text style={styles.percentText}>{Math.round(curData.totalexpenses / curData.budget * 100)}%</Text>
+            <Text style={styles.infoText}>${curData.totalMonthlyExpenses}</Text>
+            {/* <Text style={styles.percentText}>{Math.round(curData.totalexpenses / curData.budget * 100)}%</Text>
             {infoType === "expenses" && <Text style={styles.monthlyBudgetText}>Monthly Budget: ${curData.budget}</Text>}
-            {infoType === "incomes" && <Text style={styles.monthlyBudgetText}>Monthly Income Target: ${curData.incomeTarget}</Text>}
+            {infoType === "incomes" && <Text style={styles.monthlyBudgetText}>Monthly Income Target: ${curData.incomeTarget}</Text>} */}
           </View>
           <MaterialIcons name="arrow-forward-ios" color={"white"} size={32} onPress={() => increaseMonth()} />
         </View>
@@ -109,13 +93,13 @@ export default function Monthly({ setPage, data, curDate }:{setPage:any, data: a
           </View>
           <ScrollView contentContainerStyle={{paddingHorizontal: 10}} showsVerticalScrollIndicator={false}>
             {
-              curData.expenses && infoType === "expenses" && getItemsFrequency(curData.expenses).map((item:any) => {
-                return <Item key={item.name} name={item.name} value={item.value} frequency={item.name} percentage={item.name} />
+              curData.expenseCatagories && infoType === "expenses" && curData.expenseCatagories.map((item:any) => {
+                return <Item key={item.name} name={item.category} value={item.total} percentage={item.precentage} />
               })
             }
             {
-              curData.incomes && infoType === "incomes" && getItemsFrequency(curData.incomes).map((item:any) => {
-                return <Item key={item.name} name={item.name} value={item.value} frequency={item.frequency} percentage={item.percentage} />
+              curData.revenueCategories && infoType === "incomes" && curData.revenueCategories.map((item:any) => {
+                return <Item key={item.name} name={item.category} value={item.total} percentage={item.precentage} />
               })
             }
           </ScrollView>
@@ -124,7 +108,7 @@ export default function Monthly({ setPage, data, curDate }:{setPage:any, data: a
     </SafeAreaView>
   );
 
-  function Item({name, value, frequency, percentage }:{name:any, value: any, frequency:any, percentage:any}) {
+  function Item({name, value, percentage }:{name:any, value: any, percentage:any}) {
     let percent = percentage + "%";
     return (
       <View style={styles.bdItemContainer}>
@@ -133,7 +117,6 @@ export default function Monthly({ setPage, data, curDate }:{setPage:any, data: a
           <Text style={styles.bdValue}>${value}</Text>
         </View>
         <View style={styles.bdItemSubContainer}>
-          <Text style={styles.bdName}>{frequency} transactions</Text>
           <Text style={styles.bdValue}>{percentage}%</Text>
         </View>
         <View style={styles.bdProgressBarContainer}>
