@@ -238,7 +238,7 @@ function renderAnalysis(data: any, setPage: any, curDate: any) {
 
   function getHighest() {
     let highest = 0;
-    monthData.forEach((month) => {
+      monthData.forEach((month) => {
       if (month.totalincome > highest) {
         highest = month.totalMonthlyRevenues;
       }

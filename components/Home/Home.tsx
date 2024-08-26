@@ -10,6 +10,7 @@ import formatDate from "../functions/miscFunctions";
 import {
   useFinancialData,
   useHomeData,
+  useMonthlyAnalyticsData,
   useProductTrends,
   useWeatherData,
 } from "../UserContext";
@@ -30,6 +31,7 @@ import { router } from "expo-router";
 export default function Home() {
   const [refetchTrigger, setRefetchTrigger] = useState(0);
   const { crops, user } = useHomeData(refetchTrigger);
+  const {monthlyTrendData} = useMonthlyAnalyticsData(refetchTrigger);
   const weather = useWeatherData();
   const productTrends = useProductTrends();
   const sortedTrends = sortTrendsByAmount(productTrends);
@@ -98,7 +100,7 @@ export default function Home() {
           </View>
 
           <StyledAnalysisGraph
-            data={data}
+            data={monthlyTrendData}
             setPage={() => console.log("Switching Page?")}
             curDate={curDate}
           />

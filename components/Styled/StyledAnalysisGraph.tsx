@@ -10,6 +10,9 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const GRAPH_HEIGHT = 120;
 
 const StyledAnalysisGraph = ({ data, setPage, curDate }: any) => {
+  if (data == null) {
+    return <></>
+  }
   return (
       <View style={styles.analysisContainer}>
         <View style={styles.centeredContainer}>
@@ -40,10 +43,10 @@ function renderAnalysis(data: any, setPage: any, curDate: any){
       let highest = 0;
       monthData.forEach((month) => {
           if(month.totalincome > highest){
-              highest = month.totalincome;
+              highest = month.totalMonthlyRevenues;
           }
           if(month.totalexpenses > highest){
-              highest = month.totalexpenses;
+              highest = month.totalMonthlyExpenses;
           }
       })
       return highest;
@@ -77,8 +80,8 @@ function renderAnalysis(data: any, setPage: any, curDate: any){
 }
 
 function dataPoint(data: any, title: any, selected = false, maxValue: any, setPage: any, curDate: any){
-  const revenueHeight = GRAPH_HEIGHT * (data.totalincome/maxValue);
-  const expenseHeight = GRAPH_HEIGHT * (data.totalexpenses/maxValue);
+  const revenueHeight = GRAPH_HEIGHT * (data.totalMonthlyRevenues / maxValue) || 0;
+  const expenseHeight = GRAPH_HEIGHT * (data.totalMonthlyExpenses / maxValue) || 0;
   return(
     <View key={title} style={gstyles.dataPointContainer}>
       <View style={gstyles.barsContainer}>
