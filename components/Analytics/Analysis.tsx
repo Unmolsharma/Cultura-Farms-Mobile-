@@ -122,7 +122,7 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
     lowTmp: 20 + 10 * Math.random(),
     highTmp: 40 + 30 * Math.random(),
   }));
-  console.log(curDate.year, [curDate.month]);
+  // console.log(curDate.year, [curDate.month]);
 
   // changed the getMonthlyTrends so that it will automatically pass back this month data, no need to check for year and month 
   // on the frontend
@@ -142,7 +142,7 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
     return map;
   }, []);
 
-  console.log('Analysis Page:', monthlyData);
+  // console.log('Analysis Page:', monthlyData);
 
   return (
     <SafeAreaView style={styles.safeArea}>

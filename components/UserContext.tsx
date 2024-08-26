@@ -254,6 +254,23 @@ export const useHomeData = (trigger: number) => {
   return { user, crops, monthlyTrendData };
 };
 
+// Fetches expences and revenue data for past year
+export const useMonthlyAnalyticsData = (trigger: number) => {
+  const { authState } = useAuth();
+  const [monthlyTrendData, setMonthlyTrendData] =
+    useState<MonthlyTrendData | null>(null);
+
+  useEffect(() => {
+    // Fetch 
+    fetchData(authState?.token || "")(
+      "/finances/getMonthlyTrends",  (res: any) => // changed from getMonthlyExpenses -- should bring in both expenses and revenue, need to specify type
+      setMonthlyTrendData(res || [])
+    );
+  }, [authState, trigger]);
+
+  return { monthlyTrendData };
+};
+
 // monthlyTrendDate Object looks like this: 
 // {
 //   "totalMonthlyExpenses": 2500,

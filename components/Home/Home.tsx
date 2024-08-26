@@ -36,6 +36,8 @@ export default function Home() {
   // const displayedCrops = crops?.slice(0, 2); // take first two crops to display
   const { weatherData } = useWeatherData();
   const { expense, income } = useFinancialData();
+
+  // console.log(income)
   
   const curDate = new Date();
 

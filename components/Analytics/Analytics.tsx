@@ -20,8 +20,8 @@ export default function Home() {
   const [date, setDate] = useState({ year: curDate.getFullYear(), month: curDate.getMonth() });
   const {crops, user, monthlyTrendData } = useHomeData(refetchTrigger); 
   const [isLoading, setIsLoading] = useState<boolean>(true);  
-  console.log(crops) 
-  console.log(user) 
+  // console.log(crops) 
+  // console.log(user) 
   console.log(monthlyTrendData) 
   
   function changePage(page: any, date: any) {
