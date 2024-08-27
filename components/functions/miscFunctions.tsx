@@ -23,3 +23,7 @@ function formatDate(dateString: string): string {
   
 
 export default formatDate;
+
+export function capitalizeFirstLetter(string: string): string {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+}

@@ -3,7 +3,7 @@ import { Text, View, StyleSheet, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Analysis from "./Analysis";
 import Monthly from "./Monthly";
-import { useHomeData } from "../UserContext";
+import { useHomeData, useMonthlyAnalyticsData } from "../UserContext";
 import { data } from "./TestAnalyticsData";
 import StyledNavHeader from "../Styled/StyledNavHeader";
 import StyledTabContainer from "../Styled/StyledTabContainer";
@@ -14,19 +14,32 @@ import { useFocusEffect } from '@react-navigation/native';
 
 export default function Home() {
   const curDate = new Date();
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
   const [page, setPage] = useState("Analysis");
   const [infoType, setInfoType] = useState("incomes");
   const [date, setDate] = useState({ year: curDate.getFullYear(), month: curDate.getMonth() });
-  const {crops, user, monthlyTrendData } = useHomeData(); 
+  // const {crops, user, monthlyTrendData } = useHomeData(refetchTrigger); 
+  const {monthlyTrendData} = useMonthlyAnalyticsData(refetchTrigger);
+
   const [isLoading, setIsLoading] = useState<boolean>(true);  
-  console.log(crops) 
-  console.log(user) 
+  // console.log(crops) 
+  // console.log(user) 
   console.log(monthlyTrendData) 
   
   function changePage(page: any, date: any) {
     setDate(date);
     setPage(page);
   }
+
+  const triggerRefetch = useCallback(() => {
+    setRefetchTrigger(prev => prev + 1);
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      triggerRefetch(); // Call triggerRefetch when the tab is focused
+    }, [])
+  );
 
   useEffect(() => {
     if (monthlyTrendData) {
@@ -54,8 +67,8 @@ export default function Home() {
 
             {/* Content Section */}
             
-              {page === "Analysis" && <Analysis setPage={changePage} data={data} monthlyData={monthlyTrendData} curDate={date} />}
-              {page === "Monthly" && <Monthly setPage={setPage} data={data} curDate={date} />} 
+              {page === "Analysis" && <Analysis setPage={changePage} monthlyData={monthlyTrendData} curDate={date} />}
+              {page === "Monthly" && <Monthly setPage={setPage} monthlyData={monthlyTrendData} curDate={date} />} 
             
           
               </View>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   BackHandler,
   Button,
@@ -33,12 +33,12 @@ export default function Market() {
     colorScheme === "light" ? styles.lightContainer : styles.darkContainer;
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={{flex: 1}}>
       <StyledBackButton
         onPress={() => router.push("/Crops")}
         style={backThemeStyle}
       />
-      <ScrollView>
+      <ScrollView style={[styles.overflow, {flex: 1}]} contentContainerStyle={{flexGrow: 1, paddingBottom: 30}}>
         <View style={[styles.container, containerThemeStyle]}>
           <Text style={[styles.heading, themeTextStyle]}>{data?.cropType}</Text>
           <Text style={[styles.address, themeTextStyle]}>
@@ -60,23 +60,18 @@ export default function Market() {
           )}
            <View>
             <View style={styles.infoContainer}>
-
-              <Text style={[styles.infoText]}>Growing Degree Days</Text>
               <Text style={[styles.infoHighlight]}>{Math.round((data?.growingDegreeDays ?? 0 + Number.EPSILON) * 100) / 100}</Text>
+              <Text style={[styles.infoText]}>Growing Degree Days</Text>
             </View>
-            {/* <View style={styles.infoContainer}>
-              <Text style={[styles.infoText]}>Days to Maturity</Text>
+            <View style={styles.infoContainer}> 
               <Text style={[styles.infoHighlight]}>{data?.daysToMaturity}</Text>
               <Text style={[styles.infoText]}>Days to Maturity</Text>
             </View>
             <View style={styles.infoContainer}>
               <Text style={[styles.infoHighlight]}>{data?.relativeMaturity}</Text>
-
-            </View> */}
+              <Text style={[styles.infoText]}>Relative Maturity</Text>
+            </View>
            </View>
-          
-
-
 
           <StyledButton
             style={styles.delete}
@@ -97,13 +92,12 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
     alignSelf: "center",
     borderRadius: 20,
-    maxHeight: "80%",
     maxWidth: "90%",
     minWidth: "70%",
-    marginTop: 90,
+    marginTop: 20,
     padding: 20,
     display: "flex",
-    marginBottom: 15,
+    marginBottom: 20,
     marginHorizontal: 15,
     color: "#F7F7F7",
     backgroundColor: "#84a98c",
@@ -160,9 +154,9 @@ const styles = StyleSheet.create({
   },
   recommendation: {
     fontSize: 16,
-    lineHeight: 36,
+    lineHeight: 28,
     letterSpacing: -0.1,
-    marginTop: -5,
+    marginTop: 0,
   },
   subheading: {
     fontSize: 20,
@@ -214,6 +208,9 @@ const styles = StyleSheet.create({
     marginBottom: -2,
     alignSelf: 'flex-start',
     marginLeft: 35, 
+  },
+  overflow: {
+    overflow: 'scroll',
   },
   lightThemeText: {
     color: "black",

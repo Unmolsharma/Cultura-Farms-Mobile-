@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useState, useCallback, useEffect } from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import { Image, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import { Text, View } from "../Themed";
 import StyledTabContainer from "../Styled/StyledTabContainer";
@@ -27,15 +28,28 @@ import { lightGreen, tintColorLight, white } from "../../constants/Colors";
 import { router } from "expo-router";
 
 export default function Home() {
-  const { crops, user } = useHomeData();
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
+  const { crops, user } = useHomeData(refetchTrigger);
   const weather = useWeatherData();
   const productTrends = useProductTrends();
   const sortedTrends = sortTrendsByAmount(productTrends);
-  const displayedCrops = crops?.slice(0, 2); // take first two crops to display
+  // const displayedCrops = crops?.slice(0, 2); // take first two crops to display
   const { weatherData } = useWeatherData();
   const { expense, income } = useFinancialData();
+
+  // console.log(income)
   
   const curDate = new Date();
+
+  const triggerRefetch = useCallback(() => {
+    setRefetchTrigger(prev => prev + 1);
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      triggerRefetch(); // Call triggerRefetch when the tab is focused
+    }, [])
+  );
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -68,16 +82,19 @@ export default function Home() {
           {/* Crop information preview */}
           <View style={styles.cropSection}>
             {!crops && <Text>No crops found!</Text>}
-            {crops !== undefined &&
-              displayedCrops?.map((crop, index) => (
-                <StyledCropBox
-                  key={index}
-                  cropType={crop?.cropType}
-                  nextStage={crop?.growthStagesData?.[0]?.stage}
-                  plantedDate={formatDate(crop?.plantedDate)}
-                  onDetailsPress={() => router.push(`/Crop/${crop?._id}`)}
-                />
-              ))}
+            <ScrollView horizontal={true}>
+              {crops !== undefined &&
+                crops?.map((crop, index) => (
+                  <StyledCropBox
+                    key={index}
+                    cropType={crop?.cropType}
+                    nextStage={crop?.growthStagesData?.[0]?.stage}
+                    plantedDate={formatDate(crop?.plantedDate)}
+                    onDetailsPress={() => router.push(`/Crop/${crop?._id}`)}
+                    style={styles.scroll}
+                  />
+                ))}
+              </ScrollView>
           </View>
 
           <StyledAnalysisGraph
@@ -139,6 +156,11 @@ const styles = StyleSheet.create({
   },
   capitalize: {
     textTransform: "capitalize",
+  },
+  scroll: {
+    width: '45%',
+    marginLeft: 10, 
+    marginRight: 10,
   },
   // Welcome Banner Styling
   welcomeBannerContainer: {

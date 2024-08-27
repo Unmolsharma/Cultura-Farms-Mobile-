@@ -13,6 +13,7 @@ import StyledAnalysisGraph from "../Styled/StyledAnalysisGraph";
 import StyledTooltip from "../Styled/StyledTooltip";
 import { ScrollView } from "react-native-gesture-handler";
 import { Gesture } from "react-native-gesture-handler/lib/typescript/handlers/gestures/gesture";
+import { capitalizeFirstLetter } from '../functions/miscFunctions';
 
 export interface Entry {
   name: string;
@@ -90,8 +91,9 @@ export interface Entry {
 
 
 
-export default function Analysis({ setPage, data, monthlyData, curDate }: { setPage: any, data: any, monthlyData: any, curDate: any }) {
+export default function Analysis({ setPage, monthlyData, curDate }: { setPage: any, monthlyData: any, curDate: any }) {
 
+  let monthData = monthlyData[curDate.year][curDate.month];
   const [infoType, setInfoType] = useState("incomes");
   const [entryPage, setEntryPage] = useState(false);
   // handling states for pop-ups on pieChart
@@ -121,7 +123,6 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
     lowTmp: 20 + 10 * Math.random(),
     highTmp: 40 + 30 * Math.random(),
   }));
-  console.log(curDate.year, [curDate.month]);
 
   // changed the getMonthlyTrends so that it will automatically pass back this month data, no need to check for year and month 
   // on the frontend
@@ -130,8 +131,8 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
   const categoryColorMap = useMemo(() => {
     const map = new Map();
     const allCategories = [
-      ...monthlyData.expenseCategories.map((cat: { category: string }) => cat.category),
-      ...monthlyData.revenueCategories.map((cat: { category: string }) => cat.category)
+      ...monthData.expenseCategories.map((cat: { category: string }) => cat.category),
+      ...monthData.revenueCategories.map((cat: { category: string }) => cat.category)
     ];
     
     allCategories.forEach((category, index) => {
@@ -141,7 +142,6 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
     return map;
   }, []);
 
-  console.log('Analysis Page:', monthlyData);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -152,32 +152,38 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
               <View>
                 <View style={styles.spread}>
                 <View>
-                  <StyledInfoButton title="Total Income" selected={infoType === "incomes"} info={"$" + monthlyData.totalMonthlyRevenues} onPress={() => setInfoType("incomes")} />
-                  <StyledInfoButton title="Total Expenditure" selected={infoType === "expenses"} info={"$" + monthlyData.totalMonthlyExpenses} onPress={() => setInfoType("expenses")} />
+                  <StyledInfoButton title="Total Income" selected={infoType === "incomes"} info={"$" + monthData.totalMonthlyRevenues} onPress={() => setInfoType("incomes")} />
+                  <StyledInfoButton title="Total Expenditure" selected={infoType === "expenses"} info={"$" + monthData.totalMonthlyExpenses} onPress={() => setInfoType("expenses")} />
                 </View>
                 <View style={styles.pie}>
-                  <PieChart 
-                    data={infoType === "incomes" 
-                      ? monthlyData.revenueCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
-                          value: cat.total,
-                          color: categoryColorMap.get(cat.category), 
-                          text: cat.category
-                        }))
-                      : monthlyData.expenseCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
-                          value: cat.total,
-                          color: categoryColorMap.get(cat.category), 
-                        }))
-                    }
-                    onPress={(item: number, index: number) => {
-                      handleSlicePress(infoType === "incomes" 
-                        ? monthlyData.revenueCategories[index] 
-                        : monthlyData.expenseCategories[index]);
-                    }}
-                    radius={60}
-                    strokeWidth={1}
-                    strokeColor={Colors.lightGreen}
-                    backgroundColor="transparent"
-                  />
+                  {infoType === "incomes" && monthData.revenueCategories.length === 0 ? (
+                    <Text style={styles.emptyText}>{capitalizeFirstLetter(`${infoType} are empty. Add an entry below!`)}</Text>
+                  ) : infoType === "expenses" && monthData.expenseCategories.length === 0 ? (
+                    <Text style={styles.emptyText}>{capitalizeFirstLetter(`${infoType} are empty. Add an entry below!`)}</Text>
+                  ) : (
+                    <PieChart 
+                      data={infoType === "incomes" 
+                        ? monthData.revenueCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
+                            value: cat.total,
+                            color: categoryColorMap.get(cat.category), 
+                            text: cat.category
+                          }))
+                        : monthData.expenseCategories.filter((cat: { percentage: string }) => parseFloat(cat.percentage) >= 5).map((cat: { total: number; category: string }) => ({
+                            value: cat.total,
+                            color: categoryColorMap.get(cat.category), 
+                          }))
+                      }
+                      onPress={(item: number, index: number) => {
+                        handleSlicePress(infoType === "incomes" 
+                          ? monthData.revenueCategories[index] 
+                          : monthData.expenseCategories[index]);
+                      }}
+                      radius={60}
+                      strokeWidth={1}
+                      strokeColor={Colors.lightGreen}
+                      backgroundColor="transparent"
+                    />
+                  )}
                   {selectedSlice && (
                     <StyledTooltip
                       label={selectedSlice.category}
@@ -205,7 +211,7 @@ export default function Analysis({ setPage, data, monthlyData, curDate }: { setP
                 <Text style={styles.analysisGuideText}>Expenses</Text>
               </View>
             </View>
-            {renderAnalysis(data, changePage, curDate)}
+            {renderAnalysis(monthlyData, changePage, curDate)}
           </View>
             <View style={styles.inputBackground}>
               <TouchableOpacity
@@ -234,10 +240,10 @@ function renderAnalysis(data: any, setPage: any, curDate: any) {
     let highest = 0;
     monthData.forEach((month) => {
       if (month.totalincome > highest) {
-        highest = month.totalincome;
+        highest = month.totalMonthlyRevenues;
       }
       if (month.totalexpenses > highest) {
-        highest = month.totalexpenses;
+        highest = month.totalMonthlyExpenses;
       }
     })
     return highest;
@@ -272,8 +278,10 @@ function renderAnalysis(data: any, setPage: any, curDate: any) {
 }
 
 function dataPoint(data: any, title: any, selected = false, maxValue: any, setPage: any, curDate: any) {
-  const revenueHeight = GRAPH_HEIGHT * (data.totalincome / maxValue);
-  const expenseHeight = GRAPH_HEIGHT * (data.totalexpenses / maxValue);
+  const revenueHeight = GRAPH_HEIGHT * (data.totalMonthlyRevenues / maxValue) || 0;
+  const expenseHeight = GRAPH_HEIGHT * (data.totalMonthlyExpenses / maxValue) || 0;
+  
+  // return null
   return (
     <View key={title} style={gstyles.dataPointContainer}>
       <View style={gstyles.barsContainer}>
@@ -434,6 +442,14 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#fff",
+  },
+  emptyText: {
+    fontSize: 16, 
+    color: Colors.lightGreen, 
+    textAlign: 'center',
+    fontWeight: '500',
+    letterSpacing: -0.2,
+    maxWidth: '80%',
   },
   insightsContainer: {
     backgroundColor: "#fff",

@@ -7,6 +7,7 @@ type CropBoxProps = {
     nextStage: string;
     plantedDate: string;
     onDetailsPress: () => void;
+    style?: object, 
 };
 
 const StyledCropBox: React.FC<CropBoxProps> = ({
@@ -14,9 +15,10 @@ const StyledCropBox: React.FC<CropBoxProps> = ({
     nextStage,
     plantedDate,
     onDetailsPress,
+    style, 
 }) => {
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, style]}>
             <Text style={styles.cropTypeText}>{cropType}</Text>
             <Text style={styles.stageText}><Text style={styles.bold}>Next Stage: </Text>{nextStage}</Text>
             <Text style={styles.dateText}>{plantedDate}</Text>

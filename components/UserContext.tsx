@@ -134,7 +134,7 @@ interface FinancePoint {
   amount: number, 
 }
 
-const fetchData = (token: string) => (route: string, onComplete: Function) => {
+export const fetchData = (token: string) => (route: string, onComplete: Function) => {
   return axios
     .get(API_URL + route, {
       headers: {
@@ -160,7 +160,7 @@ export const useCropData = (cropId: string): CropData | null => {
     fetchData(authState?.token || "")(`/crops/${cropId}`, (res: any) =>
       setCropData(res || [])
     );
-  }, [authState]);
+  }, [authState, cropId]);
 
   return cropData;
 };
@@ -231,7 +231,7 @@ export const addNote = (
   // TODO: refetch on add
 };
 
-export const useHomeData = () => {
+export const useHomeData = (trigger: number) => {
   const { authState } = useAuth();
   const [user, setUser] = useState<UserData | null>(null);
   const [crops, setCrops] = useState<[CropData] | null>(null);
@@ -249,10 +249,74 @@ export const useHomeData = () => {
       "/finances/getMonthlyTrends",  (res: any) => // changed from getMonthlyExpenses -- should bring in both expenses and revenue, need to specify type
       setMonthlyTrendData(res || [])
     );
-  }, [authState]);
+  }, [authState, trigger]);
 
   return { user, crops, monthlyTrendData };
 };
+
+// Fetches expences and revenue data for past year
+export const useMonthlyAnalyticsData = (trigger: number) => {
+  const { authState } = useAuth();
+  const [monthlyTrendData, setMonthlyTrendData] =
+    useState<MonthlyTrendData | null>(null);
+    
+  useEffect(() => {
+    getLast6Months(authState?.token || "", setMonthlyTrendData)
+  }, [authState, trigger]);
+
+  async function getLast6Months(token: string, setMonthlyTrendData: any){
+    // Loop through each every month from past 6 months
+    // console.log("bruh")
+    const date = new Date();
+    let year = date.getFullYear();
+    let month = date.getMonth();
+    let months: {[key: number]: {[key: number]: any}} = {};
+    
+    for (let i = 0; i < 6; i++) {
+      // console.log(year, month)
+
+      var startDate = new Date(date.getFullYear(), date.getMonth(), 1);
+      var endDate = new Date(date.getFullYear(), date.getMonth() + 1, 0); 
+      // let data = null
+      // console.log(await getFinancesByDateInterval(token, startDate, endDate))
+      if (months[year] == null) months[year] = {}
+
+      months[year][month] =  await getFinancesByDateInterval(token, startDate, endDate)
+      month = month - 1;
+      if (month < 0) {
+        month = 11;
+        year = year - 1;
+      }
+    }
+    setMonthlyTrendData(months)
+    
+
+  }
+    
+  async function getFinancesByDateInterval(token:string, startDate: Date, endDate: Date){
+    return axios
+      .get(
+        API_URL + `/finances/getFinancesByDateInterval?startDate=${startDate};endDate=${endDate}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      )
+      .then((res) => {
+        // console.log("Request")
+        return res?.data
+        // Alert.alert("Crop added!");
+      })
+      .catch((e) => {
+        console.log(e)
+        Alert.alert("Unable to fetch finances data")
+      });
+  }
+
+  return { monthlyTrendData };
+};
+
 
 // monthlyTrendDate Object looks like this: 
 // {

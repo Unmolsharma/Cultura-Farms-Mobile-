@@ -1,6 +1,6 @@
 export const tintColorLight = "#2f95dc";
 const tintColorDark = "#fff";
-export const white = "#ffff";
+export const white = "#ffffff";
 export const lilac = "#8E96F0";
 export const lightGreen = "#1c804d";
 export const lighterGreen = "#c9eace";
@@ -11,7 +11,7 @@ export const lightGray = "#C1C1C1";
 export const darkGray = "#777777";
 export const subheadingGrey = "#B1C2B9";
 export const deleteColor = "#f44336"
-const black = "#000000";
+export const black = "#000000";
 export const linearGradientBG = 'linear-gradient(90deg, rgba(201,234,206,1) 0%, rgba(28,128,77,1) 33%)';
 
 export default {

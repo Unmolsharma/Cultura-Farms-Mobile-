@@ -1,10 +1,11 @@
+import React, { useState, useCallback, useEffect } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   StyleSheet,
   TouchableOpacity,
   Appearance,
   useColorScheme,
 } from "react-native";
-import colorConst from "../../constants/Colors";
 import { Text, View } from "../../components/Themed";
 import { useHomeData } from "../../components/UserContext";
 import { router } from "expo-router";
@@ -15,15 +16,25 @@ import StyledNavHeader from "@/components/Styled/StyledNavHeader";
 import StyledTabContainer from "@/components/Styled/StyledTabContainer";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Colors from "@/constants/Colors";
+import { ObjectEncodingOptions } from 'fs';
 
 export default function Crops() {
-  const { crops } = useHomeData();
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
+  const { crops } = useHomeData(refetchTrigger);
   const colorScheme = useColorScheme();
-  const themeTextStyle =
-    colorScheme === "light" ? styles.lightThemeText : styles.darkThemeText;
-  const containerThemeStyle =
-    colorScheme === "dark" ? styles.lightContainer : styles.darkContainer;
 
+  const triggerRefetch = useCallback(() => {
+    setRefetchTrigger(prev => prev + 1);
+  }, []);
+  
+  useFocusEffect(
+    useCallback(() => {
+      triggerRefetch(); // Call triggerRefetch when the tab is focused
+    }, [])
+  );
+
+ 
+  
   return (
     <View style={styles.container}>
       <SafeAreaView>
@@ -39,14 +50,14 @@ export default function Crops() {
               cropType={crop?.cropType}
               nextStage={crop?.growthStagesData?.[0]?.stage}
               plantedDate={formatDate(crop?.plantedDate)}
-              onDetailsPress={() => router.push(`/Crop/${crop?._id}`)}
+              onDetailsPress={() => router.push(`/Crop/${crop?._id}?key=${Date.now()}`)} // date forces a re-render on the crops page
             />
           ))}
         <TouchableOpacity
           onPress={() => router.push("/AddCrop")}
           style={styles.addCrop}
         >
-          <Text style={[styles.mainText, themeTextStyle]}>Add crop</Text>
+          <Text style={[styles.mainText, styles.white]}>Add crop</Text>
         </TouchableOpacity>
       </ScrollView>
     </View>
@@ -94,6 +105,9 @@ const styles = StyleSheet.create({
     marginVertical: 30,
     height: 1,
     width: "80%",
+  },
+  white: {
+    color: Colors.white,
   },
   lightThemeText: {
     color: "white",
