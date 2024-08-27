@@ -311,7 +311,6 @@ function getLast6Months(data: any) {
   }
   return months;
 }
-
 const gstyles = StyleSheet.create({
   graphSection: {
     flexDirection: "row",
@@ -321,8 +320,14 @@ const gstyles = StyleSheet.create({
     width: "100%",
     height: GRAPH_HEIGHT + 105,
     marginTop: 15,
+
+    // backgroundColor: "#fff",
   },
   indexContainer: {
+    position: "absolute",
+    left: 0,
+    top: 0,
+
     flexDirection: "column",
     justifyContent: "space-between",
     alignContent: "center",
@@ -332,6 +337,9 @@ const gstyles = StyleSheet.create({
     marginLeft: "1%",
     marginRight: "2%",
     marginBottom: 25,
+    // marginBottom: 25,
+
+    // backgroundColor: "#fff",
   },
   indexSection: {
     flexDirection: "row",
@@ -353,6 +361,8 @@ const gstyles = StyleSheet.create({
     width: "75%",
     height: 1,
     backgroundColor: Colors.lighterGreen,
+
+    // backgroundColor: "#fff",
   },
   dataSection: {
     position: "absolute",
@@ -364,7 +374,9 @@ const gstyles = StyleSheet.create({
     alignItems: "flex-end",
     width: "75%",
     height: GRAPH_HEIGHT + 25,
+    height: GRAPH_HEIGHT + 35,
     marginRight: "5%",
+    // backgroundColor: "#fff",
   },
   dataPointContainer: {
     flexDirection: "column",
@@ -373,6 +385,7 @@ const gstyles = StyleSheet.create({
     alignItems: "center",
     width: "15%",
     height: GRAPH_HEIGHT + 20,
+    // backgroundColor: "#fff",
   },
   dataLabels: {
     fontSize: 16,
@@ -400,6 +413,8 @@ const gstyles = StyleSheet.create({
     alignItems: "flex-end",
     width: 10,
     height: GRAPH_HEIGHT,
+    // backgroundColor: "#fff",
+
   },
   revenueBar: {
     width: 10,
