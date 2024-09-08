@@ -2,9 +2,9 @@ import React, { ReactNode } from "react";
 import { Image, SafeAreaView, StyleSheet, View } from "react-native";
 import { ScrollView } from "react-native";
 
-const StyledTabContainer = ({ children }: { children: ReactNode }) => {
+const StyledTabContainer = ({ children, style }: { children: ReactNode; style?: object }) => {
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={[styles.container, style]}>
       <Image
         source={require("../../assets/images/home-logo.png")}
         style={styles.image}

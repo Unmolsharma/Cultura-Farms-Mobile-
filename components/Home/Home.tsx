@@ -35,8 +35,6 @@ export default function Home() {
   const weather = useWeatherData();
   const productTrends = useProductTrends();
   const sortedTrends = sortTrendsByAmount(productTrends);
-  // const displayedCrops = crops?.slice(0, 2); // take first two crops to display
-  const { weatherData } = useWeatherData();
   const { expense, income } = useFinancialData();
 
   // console.log(income)
