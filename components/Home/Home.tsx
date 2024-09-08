@@ -32,7 +32,7 @@ export default function Home() {
   const [refetchTrigger, setRefetchTrigger] = useState(0);
   const { crops, user } = useHomeData(refetchTrigger);
   const {monthlyTrendData} = useMonthlyAnalyticsData(refetchTrigger);
-  const weather = useWeatherData();
+  const weather = useWeatherData(refetchTrigger, user?.latitude, user?.longitude, user?._id);
   const productTrends = useProductTrends();
   const sortedTrends = sortTrendsByAmount(productTrends);
   const { expense, income } = useFinancialData();
@@ -55,14 +55,11 @@ export default function Home() {
     <SafeAreaView style={styles.safeArea}>
       <StyledTabContainer>
         <ScrollView>
-          {/* Header that says home and notification button */}
           <StyledNavHeader title="Home" />
-          {/* Header with farm name and weather */}
           <View style={styles.welcomeBannerContainer}>
             <View style={styles.welcomeBannerWelcomeSection}>
               <Text style={styles.welcomeText}>Welcome</Text>
               <Text style={styles.farmText}>{user?.farm}</Text>
-              {/* TODO: Add address, temperature and weather details here */}
             </View>
             <View style={styles.welcomeBannerInfoSection}>
               {/* <Text style={styles.infoText}>{user?.city}</Text> */}

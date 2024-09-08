@@ -48,7 +48,7 @@ interface UserData {
   __v: number;
   alert: boolean;
   dateAdded: string;
-  latitute: number; // Note: There seems to be a typo in the data ("latitute" instead of "latitude")
+  latitute?: number; // Note: There seems to be a typo in the data ("latitute" instead of "latitude")
   longitude: number;
   thresholdTemperature: number;
   address?: string;
@@ -453,7 +453,7 @@ export const addFinancePoint = (
       API_URL + `/finances/addFinancePoint`,
       {
         financeDate,
-        name, 
+        name,
         financeType,
         category, 
         amount,
@@ -489,16 +489,13 @@ export const addFinancePoint = (
   // TODO: refetch on add
 };
 
-export const useWeatherData = () => {
+export const useWeatherData = (trigger: number, lat?: number, lon?: number, userId?: string) => {
   const [weatherData, setWeatherData] = useState<any>(null);
-
   const { authState } = useAuth();
 
   useEffect(() => {
-    // fetchData(authState?.token || "")("/finances/?type=revenue", setIncome);
-    // fetchData(authState?.token || "")("/finances/?type=expense", setExpense);
-    fetchData(authState?.token || "")("/weather", setWeatherData);
-  }, [authState]);
+    fetchData(authState?.token || "")(`/weatherAlertRoutes?lat=${lat};lon=${lon};userId=${userId}`, setWeatherData);
+  }, [authState, trigger]);
 
   return { weatherData };
 };
