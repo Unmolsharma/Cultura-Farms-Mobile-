@@ -36,35 +36,41 @@ export default function Crops() {
  
   
   return (
-    <View style={styles.container}>
-      <SafeAreaView>
-        <StyledNavHeader title="Crops" />
-      </SafeAreaView>
 
-
-      <ScrollView style={styles.separator}>
-        {crops &&
-          crops?.map((crop, index) => (
-            <StyledCropBoxMain
-              key={index}
-              cropType={crop?.cropType}
-              nextStage={crop?.growthStagesData?.[0]?.stage}
-              plantedDate={formatDate(crop?.plantedDate)}
-              onDetailsPress={() => router.push(`/Crop/${crop?._id}?key=${Date.now()}`)} // date forces a re-render on the crops page
-            />
-          ))}
-        <TouchableOpacity
-          onPress={() => router.push("/AddCrop")}
-          style={styles.addCrop}
-        >
-          <Text style={[styles.mainText, styles.white]}>Add crop</Text>
-        </TouchableOpacity>
-      </ScrollView>
-    </View>
+      <SafeAreaView style={styles.container}>
+        <StyledTabContainer style={{flex: 2}}>
+          <View>
+            <StyledNavHeader title="Crops" />
+          </View>
+          <View style={styles.container}>
+          <ScrollView style={styles.separator}>
+            {crops &&
+              crops?.map((crop, index) => (
+                <StyledCropBoxMain
+                  key={index}
+                  cropType={crop?.cropType}
+                  nextStage={crop?.growthStagesData?.[0]?.stage}
+                  plantedDate={formatDate(crop?.plantedDate)}
+                  onDetailsPress={() => router.push(`/Crop/${crop?._id}?key=${Date.now()}`)} // date forces a re-render on the crops page
+                />
+              ))}
+            <TouchableOpacity
+              onPress={() => router.push("/AddCrop")}
+              style={styles.addCrop}
+            >
+              <Text style={[styles.mainText, styles.white]}>Add crop</Text>
+            </TouchableOpacity>
+          </ScrollView>
+          </View>
+      </StyledTabContainer>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
   container: {
     flex: 1,
     alignItems: "center",
@@ -103,7 +109,6 @@ const styles = StyleSheet.create({
   },
   separator: {
     marginVertical: 30,
-    height: 1,
     width: "80%",
   },
   white: {
