@@ -275,13 +275,13 @@ export const useMonthlyAnalyticsData = (trigger: number) => {
     for (let i = 0; i < 6; i++) {
       // console.log(year, month)
 
-      var startDate = new Date(date.getFullYear(), date.getMonth(), 1);
-      var endDate = new Date(date.getFullYear(), date.getMonth() + 1, 0); 
-      // let data = null
-      // console.log(await getFinancesByDateInterval(token, startDate, endDate))
+      var startDate = new Date(date.getFullYear(), date.getMonth(), 1).toISOString().split('T', 1)[0];
+      var endDate = new Date(date.getFullYear(), date.getMonth() + 1, 0).toISOString().split('T', 1)[0]; 
+      
       if (months[year] == null) months[year] = {}
 
       months[year][month] =  await getFinancesByDateInterval(token, startDate, endDate)
+      // console.log()
       month = month - 1;
       if (month < 0) {
         month = 11;
@@ -293,7 +293,7 @@ export const useMonthlyAnalyticsData = (trigger: number) => {
 
   }
     
-  async function getFinancesByDateInterval(token:string, startDate: Date, endDate: Date){
+  async function getFinancesByDateInterval(token:string, startDate: string, endDate: string){
     return axios
       .get(
         API_URL + `/finances/getFinancesByDateInterval?startDate=${startDate};endDate=${endDate}`,
