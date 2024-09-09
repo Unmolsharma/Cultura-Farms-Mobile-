@@ -37,7 +37,7 @@ export default function Home() {
   const sortedTrends = sortTrendsByAmount(productTrends);
   const { expense, income } = useFinancialData();
 
-  // console.log(income)
+  console.log(crops)
   
   const curDate = new Date();
 
@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
     textTransform: "capitalize",
   },
   scroll: {
-    width: '45%',
+    width: 200,
     marginLeft: 10, 
     marginRight: 10,
   },
@@ -204,9 +204,9 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     justifyContent: "space-around",
     backgroundColor: "#fff",
-    width: "100%",
     padding: 5,
     borderRadius: 10,
+    width: '100%',
   },
   productTrendSection: {
     display: "flex",
@@ -219,7 +219,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     borderRadius: 2,
     elevation: 2,
-    marginTop: -15,
+    marginTop: -5,
     zIndex: 100,
   },
   productTrendTitle: {

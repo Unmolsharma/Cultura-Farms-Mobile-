@@ -62,9 +62,7 @@ export default function Home() {
             <View style={styles.container}>
             {/* Header Section */}
             <StyledNavHeader title="Analytics" />
-
             <View style={styles.headerContainer}></View>
-
             {/* Content Section */}
             
               {page === "Analysis" && <Analysis setPage={changePage} monthlyData={monthlyTrendData} curDate={date} />}
