@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
+import { useFocusEffect } from "@react-navigation/native";
 import { Text, View } from "../Themed";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
@@ -22,8 +23,9 @@ import * as Colors from "../../constants/Colors"
 const shadowColor = "hsla(0, 0%, 62%, 1)";
 
 export default function WeatherTab() {
-  const { crops } = useHomeData();
-  const { weatherData } = useWeatherData();
+  const [refetchTrigger, setRefetchTrigger] = useState(0);
+  const { crops, user } = useHomeData(refetchTrigger);
+  const { weatherData } = useWeatherData(refetchTrigger, user?.latitude, user?.longitude, user?._id);
   const [period, setPeriod] = useState<string>("Hourly");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const colorScheme = useColorScheme();
@@ -41,6 +43,16 @@ export default function WeatherTab() {
       setIsLoading(false);
     }
   }, [weatherData]);
+
+  const triggerRefetch = useCallback(() => {
+    setRefetchTrigger(prev => prev + 1);
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      triggerRefetch(); // Call triggerRefetch when the tab is focused
+    }, [])
+  );
 
   if (isLoading) {
     return (
@@ -61,6 +73,8 @@ export default function WeatherTab() {
 
   const hourly_weather = weatherData.data.hourly;
   const daily_weather = weatherData.data.daily;
+  console.log(daily_weather[0])
+  console.log(hourly_weather[0])
 
   return (
     <SafeAreaView>

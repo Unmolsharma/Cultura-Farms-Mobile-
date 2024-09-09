@@ -48,7 +48,7 @@ interface UserData {
   __v: number;
   alert: boolean;
   dateAdded: string;
-  latitute: number; // Note: There seems to be a typo in the data ("latitute" instead of "latitude")
+  latitute?: number; // Note: There seems to be a typo in the data ("latitute" instead of "latitude")
   longitude: number;
   thresholdTemperature: number;
   address?: string;
@@ -254,6 +254,70 @@ export const useHomeData = (trigger: number) => {
   return { user, crops, monthlyTrendData };
 };
 
+// Fetches expences and revenue data for past year
+export const useMonthlyAnalyticsData = (trigger: number) => {
+  const { authState } = useAuth();
+  const [monthlyTrendData, setMonthlyTrendData] =
+    useState<MonthlyTrendData | null>(null);
+    
+  useEffect(() => {
+    getLast6Months(authState?.token || "", setMonthlyTrendData)
+  }, [authState, trigger]);
+
+  async function getLast6Months(token: string, setMonthlyTrendData: any){
+    // Loop through each every month from past 6 months
+    // console.log("bruh")
+    const date = new Date();
+    let year = date.getFullYear();
+    let month = date.getMonth();
+    let months: {[key: number]: {[key: number]: any}} = {};
+    
+    for (let i = 0; i < 6; i++) {
+      // console.log(year, month)
+
+      var startDate = new Date(date.getFullYear(), date.getMonth(), 1).toISOString().split('T', 1)[0];
+      var endDate = new Date(date.getFullYear(), date.getMonth() + 1, 0).toISOString().split('T', 1)[0]; 
+      
+      if (months[year] == null) months[year] = {}
+
+      months[year][month] =  await getFinancesByDateInterval(token, startDate, endDate)
+      // console.log()
+      month = month - 1;
+      if (month < 0) {
+        month = 11;
+        year = year - 1;
+      }
+    }
+    setMonthlyTrendData(months)
+    
+
+  }
+    
+  async function getFinancesByDateInterval(token:string, startDate: string, endDate: string){
+    return axios
+      .get(
+        API_URL + `/finances/getFinancesByDateInterval?startDate=${startDate};endDate=${endDate}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      )
+      .then((res) => {
+        // console.log("Request")
+        return res?.data
+        // Alert.alert("Crop added!");
+      })
+      .catch((e) => {
+        console.log(e)
+        Alert.alert("Unable to fetch finances data")
+      });
+  }
+
+  return { monthlyTrendData };
+};
+
+
 // monthlyTrendDate Object looks like this: 
 // {
 //   "totalMonthlyExpenses": 2500,
@@ -389,7 +453,7 @@ export const addFinancePoint = (
       API_URL + `/finances/addFinancePoint`,
       {
         financeDate,
-        name, 
+        name,
         financeType,
         category, 
         amount,
@@ -425,16 +489,13 @@ export const addFinancePoint = (
   // TODO: refetch on add
 };
 
-export const useWeatherData = () => {
+export const useWeatherData = (trigger: number, lat?: number, lon?: number, userId?: string) => {
   const [weatherData, setWeatherData] = useState<any>(null);
-
   const { authState } = useAuth();
 
   useEffect(() => {
-    // fetchData(authState?.token || "")("/finances/?type=revenue", setIncome);
-    // fetchData(authState?.token || "")("/finances/?type=expense", setExpense);
-    fetchData(authState?.token || "")("/weather", setWeatherData);
-  }, [authState]);
+    fetchData(authState?.token || "")(`/weatherAlertRoutes?lat=${lat};lon=${lon};userId=${userId}`, setWeatherData);
+  }, [authState, trigger]);
 
   return { weatherData };
 };
