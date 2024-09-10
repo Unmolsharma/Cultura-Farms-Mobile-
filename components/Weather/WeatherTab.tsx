@@ -25,7 +25,8 @@ const shadowColor = "hsla(0, 0%, 62%, 1)";
 export default function WeatherTab() {
   const [refetchTrigger, setRefetchTrigger] = useState(0);
   const { crops, user } = useHomeData(refetchTrigger);
-  const { weatherData } = useWeatherData(refetchTrigger, user?.latitude, user?.longitude, user?._id);
+  if (!user) return null; // Wait until user is not null
+  const { weatherData } = useWeatherData(refetchTrigger, user.latitude, user.longitude);
   const [period, setPeriod] = useState<string>("Hourly");
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const colorScheme = useColorScheme();

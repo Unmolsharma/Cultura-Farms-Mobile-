@@ -32,12 +32,10 @@ export default function Home() {
   const [refetchTrigger, setRefetchTrigger] = useState(0);
   const { crops, user } = useHomeData(refetchTrigger);
   const {monthlyTrendData} = useMonthlyAnalyticsData(refetchTrigger);
-  const weather = useWeatherData(refetchTrigger, user?.latitude, user?.longitude, user?._id);
+  const weather = useWeatherData(refetchTrigger, user?.latitude, user?.longitude);
   const productTrends = useProductTrends();
   const sortedTrends = sortTrendsByAmount(productTrends);
   const { expense, income } = useFinancialData();
-
-  console.log(crops)
   
   const curDate = new Date();
 

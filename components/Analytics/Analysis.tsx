@@ -114,10 +114,6 @@ export default function Analysis({ setPage, monthlyData, curDate }: { setPage: a
     setPage("Monthly", date);
   }
 
-  interface LabelItem {
-    text: string;
-  }
-
   const DATA = Array.from({ length: 31 }, (_, i) => ({
     day: i,
     lowTmp: 20 + 10 * Math.random(),
@@ -374,7 +370,6 @@ const gstyles = StyleSheet.create({
     alignItems: "flex-end",
     width: "75%",
     height: GRAPH_HEIGHT + 25,
-    height: GRAPH_HEIGHT + 35,
     marginRight: "5%",
     // backgroundColor: "#fff",
   },
