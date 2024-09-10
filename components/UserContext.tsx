@@ -294,24 +294,23 @@ export const useMonthlyAnalyticsData = (trigger: number) => {
   }
     
   async function getFinancesByDateInterval(token:string, startDate: string, endDate: string){
-    return axios
-      .get(
-        API_URL + `/finances/getFinancesByDateInterval?startDate=${startDate};endDate=${endDate}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      )
-      .then((res) => {
-        // console.log("Request")
-        return res?.data
-        // Alert.alert("Crop added!");
-      })
-      .catch((e) => {
-        console.log(e)
-        Alert.alert("Unable to fetch finances data")
+    try {
+      const response = await axios.get(`${API_URL}/finances/getFinancesByDateInterval`, {
+        params: {
+          startDate,
+          endDate
+        },
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
+  
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching finances:', error);
+      Alert.alert("Unable to fetch finances data");
+      throw error;
+    }
   }
 
   return { monthlyTrendData };
@@ -489,13 +488,32 @@ export const addFinancePoint = (
   // TODO: refetch on add
 };
 
-export const useWeatherData = (trigger: number, lat?: number, lon?: number, userId?: string) => {
+export const useWeatherData = (trigger: number, lat?: number, lon?: number) => {
   const [weatherData, setWeatherData] = useState<any>(null);
   const { authState } = useAuth();
 
   useEffect(() => {
-    fetchData(authState?.token || "")(`/weatherAlertRoutes?lat=${lat};lon=${lon};userId=${userId}`, setWeatherData);
-  }, [authState, trigger]);
+    const fetchWeatherData = async () => {
+      try {
+        const response = await axios.get(`${API_URL}/weather`, {
+          params: { lat, lon },
+          headers: {
+            'Authorization': `Bearer ${authState?.token}`
+          }
+        });
+        console.log(response.data)
+        setWeatherData(response.data);
+      } catch (err) {
+        if (axios.isAxiosError(err) && err.response) {
+          console.log(err.response.data.error)
+        } else {
+          console.log('An unexpected error occurred')
+        }
+        setWeatherData(null);
+      }
+    };
+    fetchWeatherData();
+  }, [lat, lon, authState]);
 
   return { weatherData };
 };
