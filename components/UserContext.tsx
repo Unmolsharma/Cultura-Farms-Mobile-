@@ -266,22 +266,19 @@ export const useMonthlyAnalyticsData = (trigger: number) => {
 
   async function getLast6Months(token: string, setMonthlyTrendData: any){
     // Loop through each every month from past 6 months
-    // console.log("bruh")
     const date = new Date();
     let year = date.getFullYear();
     let month = date.getMonth();
     let months: {[key: number]: {[key: number]: any}} = {};
     
     for (let i = 0; i < 6; i++) {
-      // console.log(year, month)
 
-      var startDate = new Date(date.getFullYear(), date.getMonth(), 1).toISOString().split('T', 1)[0];
-      var endDate = new Date(date.getFullYear(), date.getMonth() + 1, 0).toISOString().split('T', 1)[0]; 
+      var startDate = new Date(year, month, 1).toISOString().split('T', 1)[0];
+      var endDate = new Date(year, month + 1, 0).toISOString().split('T', 1)[0]; 
       
       if (months[year] == null) months[year] = {}
 
       months[year][month] =  await getFinancesByDateInterval(token, startDate, endDate)
-      // console.log()
       month = month - 1;
       if (month < 0) {
         month = 11;
