@@ -31,7 +31,7 @@ interface AuthProps {
 
 // will be stored in the secure storage as the koey for the jwt
 const TOKEN_KEY = "mysecretkey";
-export const API_URL = "https://cultura-backend.onrender.com";
+export const API_URL = "https://cultura-backend-2.onrender.com";
 const AuthContext = createContext<AuthProps>({});
 
 export const AuthProvider = ({ children }: any) => {
