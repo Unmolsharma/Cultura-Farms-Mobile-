@@ -289,27 +289,33 @@ export const useMonthlyAnalyticsData = (trigger: number) => {
     
 
   }
-    
-  async function getFinancesByDateInterval(token:string, startDate: string, endDate: string){
-    try {
-      const response = await axios.get(`${API_URL}/finances/getFinancesByDateInterval`, {
-        params: {
-          startDate,
-          endDate
-        },
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-  
-      return response.data;
-    } catch (error) {
-      console.error('Error fetching finances:', error);
-      Alert.alert("Unable to fetch finances data");
-      throw error;
+
+
+  const getFinancesByDateInterval = async (token: string, startDate: string, endDate: string) => {
+  try {
+    const response = await axios.get(`${API_URL}/finances/date-interval`, {
+      params: {
+        startDate,
+        endDate,
+      },
+      headers: {
+        Authorization: `Bearer: ${token}`,
+      }
+    });
+    console.log('Finances data:', response.data);
+    return response.data; // Handle the response data as needed
+  } catch (error: any) {
+    if (error.response) {
+      console.error('Error status:', error.response.status); // Access the status code
+      console.error('Error data:', error.response.data); // Access the response data
+      console.error('Error headers:', error.response.headers); // Access the response headers
+    } else if (error.request) {
+      console.error('No response received:', error.request);
+    } else {
+      console.error('Error message:', error.message);
     }
   }
-
+};``
   return { monthlyTrendData };
 };
 
